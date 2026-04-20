@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="由 AI 智能生成的网站">
+    <title>AI Generated Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Noto+Sans+SC:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+
+    </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="18" stroke="#2D5016" stroke-width="2" fill="none"/>
+        <path d="M20 10 C15 15, 15 25, 20 30 C25 25, 25 15, 20 10" fill="#7CB342"/>
+        <circle cx="20" cy="18" r="3" fill="#2D5016"/>
+      </svg>
+      <span>纯然有机</span>
+    </div>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#hero" class="nav-link">首页</a></li>
+      <li><a href="#features" class="nav-link">产品系列</a></li>
+      <li><a href="#about" class="nav-link">品牌故事</a></li>
+      <li><a href="#testimonials" class="nav-link">用户评价</a></li>
+      <li><a href="#contact" class="nav-link">联系我们</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" aria-label="搜索">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+      </button>
+      <button class="icon-btn cart-btn" aria-label="购物车">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>
+          <path d="M6 6L5 3H2"/>
+        </svg>
+        <span class="cart-count">3</span>
+      </button>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1920&q=80')"></div>
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <div class="hero-text">
+      <span class="hero-tag reveal">🌿 农场直供 · 自然纯净</span>
+      <h1 class="hero-title reveal">有机生活<br>从自然开始</h1>
+      <p class="hero-subtitle reveal">新鲜采摘，24小时直达您的餐桌。我们坚持无农药种植，让每一份食材都保留大地最原始的味道。</p>
+      <div class="hero-cta reveal">
+        <a href="#features" class="btn btn-primary">探索产品</a>
+        <a href="#about" class="btn btn-secondary">了解农场</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="stat-item">
+          <span class="stat-num">50+</span>
+          <span class="stat-label">有机认证农场</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">无农药种植</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">24h</span>
+          <span class="stat-label">新鲜直达</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="floating-card card-1">
+        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=400&q=80" alt="有机蔬菜">
+        <div class="card-info">
+          <span class="card-tag">当季热卖</span>
+          <h4>有机西红柿</h4>
+          <p>¥12.8/500g</p>
+        </div>
+      </div>
+      <div class="floating-card card-2">
+        <img src="https://images.unsplash.com/photo-1604579278540-bdb4672d9e5e?w=400&q=80" alt="新鲜水果">
+        <div class="card-info">
+          <span class="card-tag">新鲜到店</span>
+          <h4>红颜草莓</h4>
+          <p>¥38.0/盒</p>
+        </div>
+      </div>
+      <div class="floating-card card-3">
+        <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&q=80" alt="有机鸡蛋">
+        <div class="card-info">
+          <span class="card-tag">生态养殖</span>
+          <h4>散养土鸡蛋</h4>
+          <p>¥25.0/10枚</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">产品系列</span>
+      <h2 class="section-title">六大核心类别</h2>
+      <p class="section-desc">从田间到餐桌，每一品类都经过严格有机认证</p>
+    </div>
+    
+    <div class="filter-tabs reveal">
+      <button class="tab-btn active" data-filter="all">全部</button>
+      <button class="tab-btn" data-filter="vegetable">有机蔬菜</button>
+      <button class="tab-btn" data-filter="fruit">新鲜水果</button>
+      <button class="tab-btn" data-filter="grain">谷物杂粮</button>
+    </div>
+
+    <div class="features-grid">
+      <article class="feature-card reveal" data-category="vegetable">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1566842600175-97dca489844f?w=600&q=80" alt="有机蔬菜">
+          <div class="card-badge">当季</div>
+          <button class="card-fav" aria-label="收藏">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="card-content">
+          <h3>有机蔬菜</h3>
+          <p>零农药残留，采用传统轮作方式，保留蔬菜天然甜味与营养。</p>
+          <div class="card-meta">
+            <span class="price">¥8.8起</span>
+            <button class="btn-add">加入购物车</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature-card reveal" data-category="fruit">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?w=600&q=80" alt="新鲜水果">
+          <div class="card-badge">热销</div>
+          <button class="card-fav" aria-label="收藏">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="card-content">
+          <h3>新鲜水果</h3>
+          <p>树上自然熟，不使用催熟剂，每一口都是阳光的味道。</p>
+          <div class="card-meta">
+            <span class="price">¥15.8起</span>
+            <button class="btn-add">加入购物车</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature-card reveal" data-category="grain">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600&q=80" alt="谷物杂粮">
+          <div class="card-badge">新品</div>
+          <button class="card-fav" aria-label="收藏">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="card-content">
+          <h3>谷物杂粮</h3>
+          <p>古法耕作，非转基因品种，富含膳食纤维与微量元素。</p>
+          <div class="card-meta">
+            <span class="price">¥12.5起</span>
+            <button class="btn-add">加入购物车</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&q=80" alt="天然调味品">
+          <button class="card-fav" aria-label="收藏">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="card-content">
+          <h3>天然调味品</h3>
+          <p>传统酿造工艺，无添加防腐剂，让食物回归本味。</p>
+          <div class="card-meta">
+            <span class="price">¥18.0起</span>
+            <button class="btn-add">加入购物车</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=600&q=80" alt="有机乳制品">
+          <div class="card-badge">推荐</div>
+          <button class="card-fav" aria-label="收藏">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="card-content">
+          <h3>有机乳制品</h3>
+          <p>草饲奶牛，巴氏杀菌工艺，保留牛奶天然活性营养。</p>
+          <div class="card-meta">
+            <span class="price">¥28.0起</span>
+            <button class="btn-add">加入购物车</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature-card reveal">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1607623814075-e51df1bd6563?w=600&q=80" alt="生态肉类">
+          <button class="card-fav" aria-label="收藏">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </button>
+        </div>
+        <div class="card-content">
+          <h3>生态肉类</h3>
+          <p>林下散养，无激素添加，肉质紧实，营养丰富。</p>
+          <div class="card-meta">
+            <span class="price">¥45.0起</span>
+            <button class="btn-add">加入购物车</button>
+          </div>
+        </div>
+      </article>
+    </div>
+    
+    <div class="text-center reveal">
+      <a href="#" class="btn btn-outline">查看全部产品</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <div class="image-main">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80" alt="有机农场">
+          <div class="experience-badge">
+            <span class="exp-num">15</span>
+            <span class="exp-text">年专注<br>有机种植</span>
+          </div>
+        </div>
+        <div class="image-small">
+          <img src="https://images.unsplash.com/photo-1595855759920-86582396756a?w=400&q=80" alt="农场主理人">
+        </div>
+      </div>
+      
+      <div class="about-content reveal">
+        <span class="section-tag">品牌故事</span>
+        <h2 class="section-title">回归自然<br>重拾纯净</h2>
+        <p class="about-text">2010年，创始人李明辞去了城市的高薪工作，回到了位于云南高山的家乡。面对日益严重的食品安全问题，他决定从源头开始改变——建立一个完全不使用化学农药、化肥和转基因技术的有机农场。</p>
+        <p class="about-text">十五年来，我们坚持"顺应自然，尊重土地"的种植哲学。通过轮作、间作、生物防治等传统农耕智慧，配合现代科技管理，让土地恢复生机，让作物自然生长。</p>
+        
+        <div class="certificates">
+          <div class="cert-item">
+            <img src="https://cdn-icons-png.flaticon.com/128/1067/1067357.png" alt="有机认证">
+            <span>中国有机认证</span>
+          </div>
+          <div class="cert-item">
+            <img src="https://cdn-icons-png.flaticon.com/128/1067/1067357.png" alt="欧盟有机认证">
+            <span>欧盟有机认证</span>
+          </div>
+          <div class="cert-item">
+            <img src="https://cdn-icons-png.flaticon.com/128/1067/1067357.png" alt="绿色联盟">
+            <span>绿色联盟成员</span>
+          </div>
+        </div>
+
+        <a href="#contact" class="btn btn-primary">预约农场参观</a>
+      </div>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-year">2010</div>
+        <div class="timeline-content">
+          <h4>初心萌芽</h4>
+          <p>在云南高山建立首个有机实验田，开始无农药种植试验。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2015</div>
+        <div class="timeline-content">
+          <h4>获得认证</h4>
+          <p>通过中国有机产品认证，建立直供配送体系。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2020</div>
+        <div class="timeline-content">
+          <h4>品牌升级</h4>
+          <p>联合50家有机农场，建立"纯然有机"品牌，覆盖主要城市。</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-content">
+          <h4>生态闭环</h4>
+          <p>建立从种植到配送的完整生态链，服务超过10万家庭。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">用户心声</span>
+      <h2 class="section-title">真实的生活改变</h2>
+      <p class="section-desc">加入我们的有机生活社区，分享健康与美味</p>
+    </div>
+
+    <div class="testimonials-wrapper reveal">
+      <div class="testimonials-track">
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="用户头像" class="avatar">
+            <div class="user-info">
+              <h4>张女士</h4>
+              <span>会员3年</span>
+            </div>
+            <div class="rating">★★★★★</div>
+          </div>
+          <p class="testimonial-text">"自从订阅了有机蔬菜盒子，孩子的食欲明显变好了。特别是那个胡萝卜，有小时候的味道，清甜可口。配送也很准时，每周二早上准时送达。"</p>
+          <div class="testimonial-tag">有机蔬菜盒子</div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="用户头像" class="avatar">
+            <div class="user-info">
+              <h4>王先生</h4>
+              <span>会员2年</span>
+            </div>
+            <div class="rating">★★★★★</div>
+          </div>
+          <p class="testimonial-text">"作为一个健身爱好者，我对蛋白质来源很挑剔。这里的鸡胸肉肉质紧实，没有腥味，水煮都很好吃。而且能看到溯源信息，吃得放心。"</p>
+          <div class="testimonial-tag">生态肉类</div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="用户头像" class="avatar">
+            <div class="user-info">
+              <h4>李女士</h4>
+              <span>会员1年</span>
+            </div>
+            <div class="rating">★★★★★</div>
+          </div>
+          <p class="testimonial-text">"带家人参加了农场参观活动，亲眼看到了蔬菜的种植过程，孩子们学到了很多知识。现在他们更懂得珍惜食物了，不再挑食。"</p>
+          <div class="testimonial-tag">农场体验</div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-header">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="用户头像" class="avatar">
+            <div class="user-info">
+              <h4>陈先生</h4>
+              <span>会员4年</span>
+            </div>
+            <div class="rating">★★★★★</div>
+          </div>
+          <p class="testimonial-text">"作为一个老会员，见证了纯然有机的成长。产品质量一直很稳定，客服服务也很好。特别是季节性水果，每次都是惊喜。"</p>
+          <div class="testimonial-tag">忠实会员</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="membership-cards reveal">
+      <div class="membership-card">
+        <div class="mem-icon">🥬</div>
+        <h4>周配会员</h4>
+        <p>每周一次配送，适合2-3人家庭</p>
+        <span class="mem-price">¥168/周</span>
+      </div>
+      <div class="membership-card featured">
+        <div class="mem-badge">最受欢迎</div>
+        <div class="mem-icon">🥦</div>
+        <h4>月配会员</h4>
+        <p>每周配送，月度结算，赠送有机鸡蛋</p>
+        <span class="mem-price">¥588/月</span>
+      </div>
+      <div class="membership-card">
+        <div class="mem-icon">🌾</div>
+        <h4>季配会员</h4>
+        <p>季度套餐，专属农场管家服务</p>
+        <span class="mem-price">¥1588/季</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <span class="section-tag">联系我们</span>
+        <h2 class="section-title">开启您的<br>有机生活之旅</h2>
+        <p class="contact-desc">无论是订阅有机盒子，还是预约农场参观，我们都期待与您建立联系。让我们一起为家人选择更健康的饮食方式。</p>
+        
+        <div class="contact-methods">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div class="contact-detail">
+              <h4>电子邮箱</h4>
+              <p>hello@pureorganic.com</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div class="contact-detail">
+              <h4>客服热线</h4>
+              <p>400-888-9999</p>
+              <small>周一至周日 9:00-18:00</small>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div class="contact-detail">
+              <h4>农场地址</h4>
+              <p>云南省昆明市有机农业示范区88号</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="contact-form-wrapper reveal">
+        <form class="contact-form" id="contactForm">
+          <h3>订阅有机盒子</h3>
+          <div class="form-group">
+            <label for="name">您的姓名</label>
+            <input type="text" id="name" name="name" required placeholder="请输入姓名">
+          </div>
+          <div class="form-group">
+            <label for="phone">联系电话</label>
+            <input type="tel" id="phone" name="phone" required placeholder="请输入手机号">
+          </div>
+          <div class="form-group">
+            <label for="plan">选择套餐</label>
+            <select id="plan" name="plan" required>
+              <option value="">请选择订阅套餐</option>
+              <option value="weekly">周配会员 (¥168/周)</option>
+              <option value="monthly">月配会员 (¥588/月)</option>
+              <option value="seasonal">季配会员 (¥1588/季)</option>
+              <option value="trial">体验装 (¥68/次)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="address">配送地址</label>
+            <textarea id="address" name="address" rows="3" required placeholder="请输入详细配送地址"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" required>
+              <span>我同意隐私政策和服务条款</span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">立即订阅</button>
+          <p class="form-note">提交后我们将在24小时内与您联系确认订单详情</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="#2D5016" stroke-width="2" fill="none"/>
+            <path d="M20 10 C15 15, 15 25, 20 30 C25 25, 25 15, 20 10" fill="#7CB342"/>
+            <circle cx="20" cy="18" r="3" fill="#2D5016"/>
+          </svg>
+          <span>纯然有机</span>
+        </div>
+        <p class="footer-desc">致力于为中国家庭提供最纯净的有机食品，让每一次用餐都成为对健康的投资。</p>
+        <div class="social-links">
+          <a href="#" aria-label="微信">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c
+    <script>
+
+    </script>
+</body>
+</html>

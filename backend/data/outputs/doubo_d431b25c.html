@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="由 AI 智能生成的网站">
+    <title>AI Generated Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PingFang+SC:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+@charset "UTF-8";
+
+/* ==========================================================================
+   CSS Variables & Design System
+   ========================================================================== */
+:root {
+  /* Colors */
+  --c-primary: #1A4B84;
+  --c-primary-dark: #11335b;
+  --c-primary-light: #2c65a8;
+  --c-primary-rgb: 26, 75, 132;
+  
+  --c-secondary: #F5A623;
+  --c-secondary-dark: #d88d12;
+  
+  --c-background: #F8F9FA;
+  --c-surface: #FFFFFF;
+  
+  --c-text: #333333;
+  --c-text-muted: #6C757D;
+  --c-text-inverse: #FFFFFF;
+  
+  --c-accent: #D4AF37;
+  --c-accent-rgb: 212, 175, 55;
+
+  /* Typography */
+  --font-heading: 'PingFang SC', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Fluid Typography (Min Size -> Max Size based on viewport) */
+  --text-xs: clamp(0.75rem, 0.7vw + 0.6rem, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8vw + 0.7rem, 1rem);
+  --text-base: clamp(1rem, 1vw + 0.8rem, 1.125rem);
+  --text-lg: clamp(1.125rem, 1.2vw + 0.9rem, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.5vw + 1rem, 1.5rem);
+  --text-2xl: clamp(1.5rem, 2vw + 1.2rem, 2rem);
+  --text-3xl: clamp(2rem, 3vw + 1.5rem, 2.5rem);
+  --text-4xl: clamp(2.5rem, 4vw + 2rem, 3.5rem);
+
+  /* Shadows (Layered for depth) */
+  --shadow-sm: 0 2px 4px rgba(26, 75, 132, 0.04), 0 1px 2px rgba(26, 75, 132, 0.08);
+  --shadow-md: 0 4px 6px -1px rgba(26, 75, 132, 0.06), 0 2px 4px -1px rgba(26, 75, 132, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(26, 75, 132, 0.08), 0 4px 6px -2px rgba(26, 75, 132, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(26, 75, 132, 0.1), 0 10px 10px -5px rgba(26, 75, 132, 0.04);
+  --shadow-glow: 0 0 20px rgba(var(--c-accent-rgb), 0.4);
+
+  /* Transitions */
+  --t-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --t-bounce: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-smooth: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Border Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* Layout */
+  --container-max: 1280px;
+  --container-padding: clamp(1rem, 5vw, 2rem);
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-body);
+  color: var(--c-text);
+  background-color: var(--c-background);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--c-text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--t-base);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Focus States for Accessibility */
+:focus-visible {
+  outline: 2px solid var(--c-secondary);
+  outline-offset: 4px;
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+/* Text Colors */
+.text-primary { color: var(--c-primary); }
+.text-secondary { color: var(--c-secondary); }
+.text-accent { color: var(--c-accent); }
+.text-white { color: var(--c-text-inverse); }
+.text-text { color: var(--c-text); }
+.text-text-muted { color: var(--c-text-muted); }
+
+/* Backgrounds */
+.bg-background { background-color: var(--c-background); }
+.bg-surface { background-color: var(--c-surface); }
+
+/* Typography */
+.text-center { text-align: center; }
+.font-heading { font-family: var(--font-heading); }
+.font-bold { font-weight: 700; }
+.text-lg { font-size: var(--text-lg); }
+
+/* Spacing */
+.mt-4 { margin-top: 1rem; }
+.mt-8 { margin-top: 2rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-12 { margin-bottom: 3rem; }
+.py-16 { padding-block: 4rem; }
+.p-6 { padding: 1.5rem; }
+
+@media (min-width: 768px) {
+  .py-16 { padding-block: 6rem; }
+  .p-6 { padding: 2rem; }
+  .mb-12 { margin-bottom: 4rem; }
+}
+
+/* Borders & Shadows */
+.rounded-lg { border-radius: var(--radius-lg); }
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-glow { box-shadow: var(--shadow-glow); }
+
+/* Grid Layouts */
+.gap-8 { gap: 2rem; }
+.grid-cols-2, .grid-cols-4 {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .grid-cols-2 { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  .grid-cols-4 { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+}
+
+@media (min-width: 1024px) {
+  .grid-cols-4 { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+}
+
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-size: var(--text-base);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  transition: all var(--t-bounce);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(255,255,255,0.1);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--t-base);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.btn:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--c-primary), var(--c-primary-light));
+  color: var(--c-text-inverse);
+  box-shadow: 0 4px 15px rgba(var(--c-primary-rgb), 0.3);
+}
+
+.btn--primary:hover {
+  box-shadow: 0 6px 20px rgba(var(--c-primary-rgb), 0.4);
+  color: var(--c-text-inverse);
+}
+
+.btn--outline {
+  background-color: transparent;
+  color: var(--c-primary);
+  border: 2px solid var(--c-primary);
+}
+
+.btn--outline:hover {
+  background-color: var(--c-primary);
+  color: var(--c-text-inverse);
+}
+
+.btn--large {
+  padding: 1rem 2.5rem;
+  font-size: var(--text-lg);
+}
+
+/* Header Navigation */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(26, 75, 132, 0.05);
+  z-index: 100;
+  transition: background-color var(--t-base), box-shadow var(--t-base);
+}
+
+/* Add shadow on scroll via JS (optional, CSS fallback below) */
+.header:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 5rem;
+}
+
+.header__logo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.header__brand {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 900;
+  color: var(--c-primary);
+  letter-spacing: 1px;
+}
+
+.header__sub-brand {
+  font-size: var(--text-xs);
+  color: var(--c-accent);
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.header__nav {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .header__nav {
+    display: flex;
+    gap: 2.5rem;
+  }
+}
+
+.nav-link {
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--c-text);
+  position: relative;
+  padding-block: 0.5rem;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--t-base);
+}
+
+.nav-link:hover {
+  color: var(--c-primary);
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.header__actions {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .header__actions { display: block; }
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 5rem; /* Account for fixed header */
+  overflow: hidden;
+  background-color: var(--c-primary-dark);
+  /* Placeholder fallback for Guangzhou background */
+  background-image: 
+    radial-gradient(circle at top right, rgba(var(--c-accent-rgb), 0.1) 0%, transparent 40%),
+    linear-gradient(135deg, var(--c-primary-dark) 0%, var(--c-primary) 100%);
+}
+
+.hero--guangzhou-bg {
+  /* Add actual image URL here in implementation */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(17, 51, 91, 0.8) 0%,
+    rgba(26, 75, 132, 0.6) 100%
+  );
+  z-index: 1;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero__title {
+  font-size: var(--text-4xl);
+  font-weight: 900;
+  color: var(--c-text-inverse);
+  margin-bottom: 1.5rem;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  letter-spacing: 1px;
+}
+
+.hero__title .text-accent {
+  display: block;
+  font-weight: 700;
+  margin-top: 0.5rem;
+  background: linear-gradient(to right, #F5A623, #D4AF37, #F5A623);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 200% auto;
+  animation: shine 5s linear infinite;
+}
+
+.hero__subtitle {
+  font-size: var(--text-xl);
+  font-weight: 400;
+  max-width: 800px;
+  opacity: 0.9;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* Section Headers */
+.section-header {
+  position: relative;
+}
+
+.section-title {
+  font-size: var(--text-3xl);
+  color: var(--c-primary);
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3rem;
+  height: 3px;
+  background-color: var(--c-accent);
+  border-radius: var(--radius-full);
+}
+
+.section-desc {
+  font-size: var(--text-base);
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+/* Value Cards */
+.value-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid rgba(26, 75, 132, 0.05);
+  background: linear-gradient(180deg, var(--c-surface) 0%, #FAFCFF 100%);
+  z-index: 1;
+}
+
+.value-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transition: opacity var(--t-bounce);
+  z-index: -1;
+}
+
+.hover-lift {
+  transition: transform var(--t-bounce), border-color var(--t-base);
+  will-change: transform;
+}
+
+.hover-lift:hover {
+  transform: translateY(-8px);
+  border-color: rgba(var(--c-accent-rgb), 0.3);
+}
+
+.hover-lift:hover::before {
+  opacity: 1;
+}
+
+.value-card__icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-md);
+  background: rgba(var(--c-accent-rgb), 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background-color var(--t-base), transform var(--t-bounce);
+}
+
+/* Decorative shapes simulating icons */
+.value-card__icon::after {
+  content: '';
+  display: block;
+}
+
+.icon-target::after {
+  width: 1.5rem; height: 1.5rem;
+  border: 3px solid var(--c-secondary);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 6px var(--c-secondary);
+}
+
+.icon-smile::after {
+  width: 1.5rem; height: 1.5rem;
+  border: 2px solid var(--c-secondary);
+  border-radius: 50%;
+  border-top-color: transparent;
+  transform: rotate(45deg);
+}
+
+.icon-handshake::after {
+  width: 1.2rem; height: 1.2rem;
+  background-color: var(--c-secondary);
+  transform: rotate(45deg);
+}
+
+.icon-diamond::after {
+  width: 1.2rem; height: 1.2rem;
+  border: 2px solid var(--c-secondary);
+  transform: rotate(45deg);
+}
+
+.hover-lift:hover .value-card__icon {
+  background: var(--c-secondary);
+  transform: scale(1.1) rotate(5deg);
+}
+
+.hover-lift:hover .value-card__icon::after {
+  border-color: var(--c-surface);
+  background-color: transparent;
+}
+.hover-lift:hover .icon-handshake::after {
+  background-color: var(--c-surface);
+}
+.hover-lift:hover .icon-target::after {
+  box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 6px var(--c-surface);
+}
+
+.value-card__title {
+  position: relative;
+  display: inline-block;
+}
+
+.value-card__desc {
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+/* Courses Section */
+.courses {
+  border-top: 1px solid rgba(0,0,0,0.03);
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1.2s var(--t-smooth) forwards;
+}
+
+.animate-fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 1s var(--t-smooth) forwards;
+  /* Add slight delay for elements below fold */
+  animation-delay: 0.2s;
+}
+
+/* Base staggred animation logic for grid items if applied via JS */
+.values__grid > * {
+  opacity: 0;
+  animation: fadeInUp 0.8s var(--t-smooth) forwards;
+}
+
+.values__grid > *:nth-child(1) { animation-delay: 0.2s; }
+.values__grid > *:nth-child(2) { animation-delay: 0.4s; }
+.values__grid > *:nth-child(3) { animation-delay: 0.6s; }
+.values__grid > *:nth-child(4) { animation-delay: 0.8s; }
+    </style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<header class="header">
+    <div class="container header__inner">
+        <div class="header__logo">
+            <span class="header__brand">豆博金商学院</span>
+            <span class="header__sub-brand">HOLD ONE</span>
+        </div>
+        <nav class="header__nav" aria-label="主导航">
+            <a href="#culture" class="nav-link">企业文化</a>
+            <a href="#courses" class="nav-link">核心课程</a>
+            <a href="#cases" class="nav-link">实战案例</a>
+            <a href="#ecosystem" class="nav-link">产业生态</a>
+        </nav>
+        <div class="header__actions">
+            <a href="#login" class="btn btn--outline">学员登录</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero hero--guangzhou-bg animate-fade-in">
+        <div class="hero__overlay"></div>
+        <div class="container hero__content text-center">
+            <h1 class="hero__title text-primary">豆博金商学院<br><span class="text-accent">打造商业物业运营专家</span></h1>
+            <p class="hero__subtitle text-white">深耕海珠，让社区生活充满快乐<br>立足广州商圈体系，助力建设国际消费中心城市</p>
+            <div class="hero__cta mt-8">
+                <button class="btn btn--primary btn--large shadow-glow">开启学习之旅</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section id="culture" class="values bg-background py-16 animate-fade-in-up">
+        <div class="container">
+            <header class="section-header text-center mb-12">
+                <h2 class="section-title font-heading text-text">企业文化与精神</h2>
+                <p class="section-desc text-text-muted">紧跟政府脚步，扎实企业落点一步一足迹</p>
+            </header>
+            
+            <div class="values__grid grid-cols-4">
+                <article class="value-card hover-lift bg-surface shadow-sm rounded-lg p-6">
+                    <div class="value-card__icon icon-target text-secondary"></div>
+                    <h3 class="value-card__title font-heading text-lg font-bold mt-4 mb-2 text-primary">使命</h3>
+                    <p class="value-card__desc text-text">做商业物业运营专家</p>
+                </article>
+
+                <article class="value-card hover-lift bg-surface shadow-sm rounded-lg p-6">
+                    <div class="value-card__icon icon-smile text-secondary"></div>
+                    <h3 class="value-card__title font-heading text-lg font-bold mt-4 mb-2 text-primary">愿景</h3>
+                    <p class="value-card__desc text-text">让社区生活充满快乐</p>
+                </article>
+
+                <article class="value-card hover-lift bg-surface shadow-sm rounded-lg p-6">
+                    <div class="value-card__icon icon-handshake text-secondary"></div>
+                    <h3 class="value-card__title font-heading text-lg font-bold mt-4 mb-2 text-primary">核心价值观</h3>
+                    <p class="value-card__desc text-text">吃亏 / 利他 / 敢承担</p>
+                </article>
+
+                <article class="value-card hover-lift bg-surface shadow-sm rounded-lg p-6">
+                    <div class="value-card__icon icon-diamond text-secondary"></div>
+                    <h3 class="value-card__title font-heading text-lg font-bold mt-4 mb-2 text-primary">企业导向</h3>
+                    <p class="value-card__desc text-text">创造价值</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Modules Section -->
+    <section id="courses" class="courses bg-surface py-16">
+        <div class="container">
+            <header class="section-header mb-12">
+                <h2 class="section-title font-heading text-text">核心专业课程</h2>
+                <p class="section-desc text-text-muted">高端商务与科技服务的前沿探索</p>
+            </header>
+            
+            <div class="courses__grid grid-cols-2 gap-8">
+                <article class="course-card hover-scale-shadow border rounded-xl overflow-hidden flex flex-col">
+                    <div class="course-card__image bg-tech-img h-48 w-full bg-cover"></div>
+                    <div class="course-card__content p-6 flex-grow">
+                        <span class="badge badge--tech mb-2 inline-block">科技服务</span>
+                        <h3 class="course-card__title font-heading text-xl font-bold mb-3 text-primary">新一代信息技术产业</h3>
+                        <p class="course-card__desc text-text mb-4">深入学习信息技术在商业运营中的应用与前瞻性产业布局规划，提升科技化运营手段。</p>
+                        <a href="#" class="course-card__link text-secondary font-medium hover-underline mt-auto">进入课程体系 &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="course-card hover-scale-shadow border rounded-xl overflow-hidden flex flex-col">
+                    <div class="course-card__image bg-trade-img h-48 w-full bg-cover"></div>
+                    <div class="course-card__content p-6 flex-grow">
+                        <span class="badge badge--business mb-2 inline-block">高端商务</span>
+                        <h3 class="course-card__title font-heading text-xl font-bold mb-3 text-primary">现代商贸会展</h3>
+                        <p class="course-card__desc text-text mb-4">掌握现代商贸会展策划与执行核心要素，赋能广州国际消费中心城市建设。</p>
+                        <a href="#" class="course-card__link text-secondary font-medium hover-underline mt-auto">进入课程体系 &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="course-card hover-scale-shadow border rounded-xl overflow-hidden flex flex-col">
+                    <div class="course-card__image bg-tourism-img h-48 w-full bg-cover"></div>
+                    <div class="course-card__content p-6 flex-grow">
+                        <span class="badge badge--digital mb-2 inline-block">数字经济</span>
+                        <h3 class="course-card__title font-heading text-xl font-bold mb-3 text-primary">文化旅游数字经济</h3>
+                        <p class="course-card__desc text-text mb-4">探索文旅产业数字化转型，打造沉浸式社区生活快乐体验空间与商业新物种。</p>
+                        <a href="#" class="course-card__link text-secondary font-medium hover-underline mt-auto">进入课程体系 &rarr;</a>
+                    </div>
+                </article>
+
+                <article class="course-card hover-scale-shadow border rounded-xl overflow-hidden flex flex-col">
+                    <div class="course-card__image bg-hq-img h-48 w-full bg-cover"></div>
+                    <div class="course-card__content p-6 flex-grow">
+                        <span class="badge badge--management mb-2 inline-block">企业管理</span>
+                        <h3 class="course-card__title font-heading text-xl font-bold mb-3 text-primary">总部经济</h3>
+                        <p class="course-card__desc text-text mb-4">深度解析大型企业总部经济运营模式，高质量扩大商业版图战略教学。</p>
+                        <a href="#" class="course-card__link text-secondary font-medium hover-underline mt-auto">进入课程体系 &rarr;</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Study Section -->
+    <section id="cases" class="cases bg-background py-16">
+        <div class="container">
+            <div class="cases__layout flex gap-12 align-center">
+                <div class="cases__visual w-1/2">
+                    <div class="carousel rounded-xl overflow-hidden shadow-lg relative">
+                        <div class="carousel__slide active">
+                            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=800&h=600" alt="海珠仑头人才公寓项目" class="carousel__image w-full h-auto object-cover">
+                            <div class="carousel__caption absolute bottom-0 left-0 w-full bg-primary-transparent p-4 text-white">
+                                <span class="font-bold">04 项目档案：</span>海珠仑头人才公寓项目实景
+                            </div>
+                        </div>
+                        <div class="carousel__controls absolute inset-y-0 w-full flex justify-between items-center px-4 pointer-events-none">
+                            <button class="carousel__btn prev pointer-events-auto bg-surface text-primary rounded-full p-2 hover:bg-secondary hover:text-white transition">&larr;</button>
+                            <button class="carousel__btn next pointer-events-auto bg-surface text-primary rounded-full p-2 hover:bg-secondary hover:text-white transition">&rarr;</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cases__info w-1/2">
+                    <h2 class="section-title font-heading text-3xl font-bold text-primary mb-2">实战教学案例解析</h2>
+                    <h3 class="cases__subtitle text-xl text-secondary font-medium mb-6">海珠仑头人才公寓项目</h3>
+                    <p class="cases__desc text-text leading-relaxed mb-8">
+                        紧跟政府规划，响应海珠区发展战略。本项目作为豆博金新零售集团（HOLD ONE）的核心示范点，深度展示了如何从零到一实现商业物业运营闭环。
+                    </p>
+                    
+                    <ul class="cases__points space-y-6">
+                        <li class="point-item flex gap-4">
+                            <div class="point-item__icon bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center shrink-0">1</div>
+                            <div class="point-item__text">
+                                <strong class="block text-primary text-lg mb-1">精细化规划落点</strong>
+                                <p class="text-text-muted">扎实企业落点一步一足迹，通过专业运营手段完美融入广州现代商圈体系。</p>
+                            </div>
+                        </li>
+                        <li class="point-item flex gap-4">
+                            <div class="point-item__icon bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center shrink-0">2</div>
+                            <div class="point-item__text">
+                                <strong class="block text-primary text-lg mb-1">商业版图扩张策略</strong>
+                                <p class="text-text-muted">以该人才公寓项目为基点，剖析高质量扩大商业版图的实战方法与资产增值逻辑。</p>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-8">
+                        <a href="#" class="btn btn--secondary btn--outline border-secondary text-secondary hover:bg-secondary hover:text-white transition px-6 py-3 rounded">浏览完整案例智库</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecosystem Section -->
+    <section id="ecosystem" class="ecosystem bg-surface py-20 relative overflow-hidden">
+        <div class="container text-center">
+            <header class="section-header mb-16">
+                <h2 class="section-title font-heading text-3xl font-bold text-primary">企业发展架构与服务生态</h2>
+                <p class="section-desc text-text-muted mt-4">多个版块完善企业服务使命，高度配合形成产业链闭环</p>
+            </header>
+            
+            <div class="ecosystem__diagram interactive-diagram relative max-w-4xl mx-auto h-96">
+                <!-- Center Node -->
+                <div class="diagram-node node--core absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 cursor-pointer pulse-glow">
+                    <div class="node-circle bg-primary text-white w-32 h-32 rounded-full flex flex-col items-center justify-center shadow-xl border-4 border-surface hover:bg-secondary transition-colors">
+                        <span class="node__title font-heading font-bold text-xl">三聚空间</span>
+                        <span class="node__subtitle text-xs mt-1 opacity-80">企业架构核心</span>
+                    </div>
+                </div>
+                
+                <!-- Branch Nodes -->
+                <div class="diagram-branches">
+                    <div class="diagram-node node--branch absolute top-8 left-1/4 transform -translate-x-1/2 cursor-pointer group" data-target="info-hq">
+                        <div class="node-circle bg-surface text-primary border-2 border-primary w-24 h-24 rounded-full flex items-center justify-center shadow-md group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="text-sm font-medium text-center px-2">HOLD ONE<br>集团总部</span>
+                        </div>
+                        <!-- Dynamic SVG Line Placeholder -->
+                        <div class="dynamic-line line-active hidden"></div>
+                    </div>
+                    
+                    <div class="diagram-node node--branch absolute top-8 right-1/4 transform translate-x-1/2 cursor-pointer group" data-target="info-retail">
+                        <div class="node-circle bg-surface text-primary border-2 border-primary w-24 h-24 rounded-full flex items-center justify-center shadow-md group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="text-sm font-medium text-center px-2">新零售<br>协同服务</span>
+                        </div>
+                        <div class="dynamic-line"></div>
+                    </div>
+
+                    <div class="diagram-node node--branch absolute bottom-8 left-1/4 transform -translate-x-1/2 cursor-pointer group" data-target="info-property">
+                        <div class="node-circle bg-surface text-primary border-2 border-primary w-24 h-24 rounded-full flex items-center justify-center shadow-md group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="text-sm font-medium text-center px-2">商业物业<br>运营体系</span>
+                        </div>
+                        <div class="dynamic-line"></div>
+                    </div>
+
+                    <div class="diagram-node node--branch absolute bottom-8 right-1/4 transform translate-x-1/2 cursor-pointer group" data-target="info-service">
+                        <div class="node-circle bg-surface text-primary border-2 border-primary w-24 h-24 rounded-full flex items-center justify-center shadow-md group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="text-sm font-medium text-center px-2">产业孵化<br>与教学</span>
+                        </div>
+                        <div class="dynamic-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diagram-info-panel mt-12 bg-background p-6 rounded-lg max-w-2xl mx-auto border-l-4 border-accent">
+                <p class="diagram-instruction text-text font-medium">
+                    <span class="text-secondary font-bold mr-2">互动提示：</span>点击上方空间架构节点，即可展开对应的全景式产业链学习模块与协同服务细节。
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer bg-primary text-white pt-16 pb-8">
+    <div class="container footer__container flex flex-wrap justify-between gap-10 border-b border-white border-opacity-20 pb-12 mb-8">
+        <div class="footer__brand-area w-full md:w-1/3">
+            <h4 class="footer__brand-title font-heading text-2xl font-bold mb-4 text-accent">豆博金商学院</h4>
+            <p class="footer__brand-desc text-white text-opacity-80 leading-relaxed mb-6">
+                依托HOLD ONE集团雄厚实力，打造商业物业运营专家。<br>深耕海珠，立足广州，让社区生活充满快乐。
+            </p>
+        </div>
+        
+        <div class="footer__links flex gap-16 w-full md:w-auto">
+            <nav class="footer__column" aria-label="学习平台导航">
+                <h5 class="footer__col-title text-lg font-bold mb-6 text-white tracking-wider">学习平台</h5>
+                <ul class="footer__list space-y-3 text-white text-opacity-80">
+                    <li><a href="#" class="hover:text-secondary transition-colors">我的课程中心</a></li>
+                    <li><a href="#" class="hover:text-secondary transition-colors">能力认证考试</a></li>
+                    <li><a href="#" class="hover:text-secondary transition-colors">运营案例资料库</a></li>
+                    <li><a href="#" class="hover:text-secondary transition-colors">讲师风采</a></li>
+                </ul>
+            </nav>
+            
+            <nav class="footer__column" aria-label="帮助与支持导航">
+                <h5 class="footer__col-title text-lg font-bold mb-6 text-white tracking-wider">帮助与支持</h5>
+                <ul class="footer__list space-y-3 text-white text-opacity-80">
+                    <li><a href="#" class="hover:text-secondary transition-colors">新学员指南</a></li>
+                    <li><a href="#" class="hover:text-secondary transition-colors">企业内训咨询</a></li>
+                    <li><a href="#" class="hover:text-secondary transition-colors">常见问题 (FAQ)</a></li>
+                    <li><a href="#" class="hover:text-secondary transition-colors">联系教务处</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    
+    <div class="footer__bottom">
+        <div class="container footer__copyright-flex flex justify-between items-center text-sm text-white text-opacity-60">
+            <p class="copyright">&copy; 2023 豆博金新零售集团 (HOLD ONE) 版权所有.</p>
+            <div class="legal-links flex gap-6">
+                <a href="#" class="hover:text-white transition-colors">隐私政策</a>
+                <a href="#" class="hover:text-white transition-colors">服务条款</a>
+                <a href="#" class="hover:text-white transition-colors">网站地图</a>
+            </div>
+        </div>
+    </div>
+</footer>
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // ==========================================
+    // 1. Inject Necessary Functional CSS
+    // ==========================================
+    const injectStyles = () => {
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .header { transition: all 0.3s ease; position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; }
+            .header--scrolled { background-color: rgba(255, 255, 255, 0.95); box-shadow: 0 4px 20px rgba(0,0,0,0.05); backdrop-filter: blur(10px); }
+            .header--scrolled .nav-link, .header--scrolled .header__brand { color: #1A4B84; }
+            
+            .mobile-menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: var(--c-primary); cursor: pointer; z-index: 1001; }
+            
+            @media (max-width: 768px) {
+                .mobile-menu-toggle { display: block; }
+                .header__nav { position: fixed; top: 0; right: -100%; width: 70vw; height: 100vh; background: #fff; flex-direction: column; align-items: center; justify-content: center; transition: right 0.3s ease; box-shadow: -5px 0 15px rgba(0,0,0,0.1); }
+                .header__nav.is-active { right: 0; }
+                .header__actions { display: none; }
+                .header__nav.is-active + .header__actions { display: block; position: fixed; bottom: 2rem; right: calc(35vw - 50px); z-index: 1001; }
+            }
+
+            .animate-fade-in { opacity: 0; transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1); }
+            .animate-fade-in-up { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+            .is-visible { opacity: 1 !important; transform: translateY(0) !important; }
+            
+            .ecosystem-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; opacity: 0; }
+            .ecosystem-content.is-expanded { max-height: 500px; opacity: 1; margin-top: 1rem; }
+        `;
+        document.head.appendChild(style);
+    };
+    injectStyles();
+
+    // ==========================================
+    // 2. Navigation & Header Scroll Effect
+    // ==========================================
+    const header = document.querySelector('.header');
+    
+    const handleScroll = () => {
+        if (window.scrollY > 50) {
+            header.classList.add('header--scrolled');
+        } else {
+            header.classList.remove('header--scrolled');
+        }
+    };
+    window.addEventListener('scroll', handleScroll);
+    handleScroll(); // Init
+
+    // ==========================================
+    // 3. Mobile Menu Toggle
+    // ==========================================
+    const nav = document.querySelector('.header__nav');
+    const headerInner = document.querySelector('.header__inner');
+    
+    if (nav && headerInner) {
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'mobile-menu-toggle';
+        toggleBtn.innerHTML = '☰';
+        headerInner.insertBefore(toggleBtn, nav);
+
+        toggleBtn.addEventListener('click', () => {
+            nav.classList.toggle('is-active');
+            toggleBtn.innerHTML = nav.classList.contains('is-active') ? '✕' : '☰';
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!headerInner.contains(e.target) && nav.classList.contains('is-active')) {
+                nav.classList.remove('is-active');
+                toggleBtn.innerHTML = '☰';
+            }
+        });
+    }
+
+    // ==========================================
+    // 4. Smooth Scrolling
+    // ==========================================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                e.preventDefault();
+                
+                // Close mobile menu if open
+                if (nav && nav.classList.contains('is-active')) {
+                    nav.classList.remove('is-active');
+                    const toggle = document.querySelector('.mobile-menu-toggle');
+                    if(toggle) toggle.innerHTML = '☰';
+                }
+
+                const headerHeight = header.offsetHeight;
+                const elementPosition = targetElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - headerHeight;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // ==========================================
+    // 5. Intersection Observer (Scroll Animations)
+    // ==========================================
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px 0px -100px 0px',
+        threshold: 0.15
+    };
+
+    const scrollObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                // Optional: add stagger effect for children
+                const children = entry.target.querySelectorAll('.grid-cols-4 > *, .grid-cols-2 > *');
+                children.forEach((child, index) => {
+                    setTimeout(() => {
+                        child.style.opacity = '1';
+                        child.style.transform = 'translateY(0)';
+                    }, index * 150);
+                });
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    const animatedElements = document.querySelectorAll('.animate-fade-in, .animate-fade-in-up, section');
+    animatedElements.forEach(el => scrollObserver.observe(el));
+
+    // ==========================================
+    // 6. Interactive Ecosystem Nodes
+    // ==========================================
+    const ecosystemNodes = document.querySelectorAll('.ecosystem-node');
+    ecosystemNodes.forEach(node => {
+        node.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-target');
+            const targetContent = document.getElementById(targetId);
+            
+            if (targetContent) {
+                // Toggle current
+                const isExpanded = targetContent.classList.contains('is-expanded');
+                
+                // Close all others
+                document.querySelectorAll('.ecosystem-content').forEach(content => {
+                    content.classList.remove('is-expanded');
+                });
+                ecosystemNodes.forEach(n => n.classList.remove('node-active'));
+
+                // Open clicked if it wasn't already open
+                if (!isExpanded) {
+                    targetContent.classList.add('is-expanded');
+                    this.classList.add('node-active');
+                }
+            }
+        });
+    });
+
+    // ==========================================
+    // 7. Particle Visual Enhancement (Hero Section)
+    // ==========================================
+    const initParticles = () => {
+        const hero = document.querySelector('.hero');
+        if (!hero) return;
+
+        const canvas = document.createElement('canvas');
+        canvas.style.position = 'absolute';
+        canvas.style.top = '0';
+        canvas.style.left = '0';
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        canvas.style.pointerEvents = 'none';
+        canvas.style.zIndex = '0';
+        hero.insertBefore(canvas, hero.firstChild);
+
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        
+        // Colors from design system
+        const primaryColor = 'rgba(26, 75, 132, 0.4)';
+        const accentColor = 'rgba(212, 175, 55, 0.6)';
+
+        const resize = () => {
+            width = canvas.width = hero.offsetWidth;
+            height = canvas.height = hero.offsetHeight;
+        };
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.radius = Math.random() * 2 + 1;
+                this.color = Math.random() > 0.8 ? accentColor : primaryColor;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        const createParticles = () => {
+            particles = [];
+            const particleCount = Math.min(Math.floor(window.innerWidth / 15), 80);
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        };
+
+        const animate = () => {
+            ctx.clearRect(0, 0, width, height);
+            
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                
+                // Draw connecting lines
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    
+                    if (distance < 120) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.15 - distance / 800})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animate);
+        };
+
+        window.addEventListener('resize', () => {
+            resize();
+            createParticles();
+        });
+
+        resize();
+        createParticles();
+        animate();
+    };
+
+    initParticles();
+});
+    </script>
+</body>
+</html>

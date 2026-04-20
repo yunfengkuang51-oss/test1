@@ -1,0 +1,2 @@
+启动后端：cd backend   python main.py
+启动前端： cd frontend  npm run dev

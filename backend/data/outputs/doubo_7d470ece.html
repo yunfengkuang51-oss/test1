@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="由 AI 智能生成的网站">
+    <title>AI Generated Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+:root {
+  /* 色彩系统 - 金曜石主题 */
+  --color-primary: #d4af37;
+  --color-primary-light: #f4d03f;
+  --color-primary-dark: #b8860b;
+  --color-secondary: #0f172a;
+  --color-secondary-light: #1e293b;
+  --color-accent: #f59e0b;
+  --color-background: #0a0e1a;
+  --color-surface: rgba(255, 255, 255, 0.03);
+  --color-text: #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-border: rgba(255, 255, 255, 0.1);
+  
+  /* 玻璃拟态 */
+  --glass-bg: rgba(15, 23, 42, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --blur: blur(20px);
+  
+  /* 排版 */
+  --font-display: 'Playfair Display', serif;
+  --font-heading: 'Montserrat', 'Noto Sans SC', sans-serif;
+  --font-body: 'Inter', 'Noto Sans SC', sans-serif;
+  
+  /* 间距 */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+  
+  /* 尺寸 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+  
+  /* 动画 */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  /* 布局 */
+  --header-height: 80px;
+  --container-max: 1400px;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition-base);
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-light);
+}
+
+/* 工具类 */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.section-padding {
+  padding: var(--space-2xl) 0;
+}
+
+.glassmorphism {
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* 网格系统 */
+.grid {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.grid--2cols {
+  grid-template-columns: 1fr;
+}
+
+.grid--3cols {
+  grid-template-columns: 1fr;
+}
+
+/* 按钮组件 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: 0.875rem 1.75rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: var(--color-secondary);
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+  border: 1px solid transparent;
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+  filter: brightness(1.1);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  position: relative;
+}
+
+.btn--outline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  padding: 1px;
+  background: linear-gradient(135deg, var(--color-primary), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.btn--outline:hover {
+  border-color: var(--color-primary);
+  background: rgba(212, 175, 55, 0.05);
+  transform: translateY(-2px);
+}
+
+.btn--large {
+  padding: 1.125rem 2.5rem;
+  font-size: 1rem;
+}
+
+/* 标题组件 */
+.section-header {
+  margin-bottom: var(--space-lg);
+}
+
+.section-tag {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  color: var(--color-primary);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: var(--space-xs);
+  position: relative;
+  padding-left: 3rem;
+}
+
+.section-tag::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2rem;
+  height: 1px;
+  background: var(--color-primary);
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+/* 头部导航 */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--header-height);
+  transition: all var(--transition-base);
+}
+
+.header.scrolled {
+  height: 70px;
+  background: rgba(15, 23, 42, 0.95);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  z-index: 1001;
+}
+
+.logo__text {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: 2px;
+}
+
+.logo__subtext {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  color: var(--color-primary);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+/* 导航菜单 */
+.nav {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.98);
+  backdrop-filter: blur(20px);
+  transition: right var(--transition-slow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav.active {
+  right: 0;
+}
+
+.nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.nav__link {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-text);
+  position: relative;
+  padding: 0.5rem 0;
+  opacity: 0.8;
+  transition: all var(--transition-base);
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 30px;
+  height: 2px;
+  background: var(--color-primary);
+  transition: transform var(--transition-base);
+}
+
+.nav__link:hover,
+.nav__link.active {
+  opacity: 1;
+  color: var(--color-primary);
+}
+
+.nav__link:hover::after,
+.nav__link.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.header__cta {
+  display: none;
+}
+
+/* 汉堡菜单 */
+.nav__toggle {
+  width: 30px;
+  height: 24px;
+  position: relative;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.nav__toggle-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--color-text);
+  transition: all var(--transition-base);
+  transform-origin: center;
+}
+
+.nav__toggle.active .nav__toggle-line:nth-child(1) {
+  transform: translateY(11px) rotate(45deg);
+  background: var(--color-primary);
+}
+
+.nav__toggle.active .nav__toggle-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.nav__toggle.active .nav__toggle-line:nth-child(3) {
+  transform: translateY(-11px) rotate(-45deg);
+  background: var(--color-primary);
+}
+
+/* 英雄区 */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero__video-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.7) 50%, rgba(15, 23, 42, 0.8) 100%);
+  z-index: -1;
+}
+
+.hero__content {
+  text-align: center;
+  max-width: 900px;
+  padding: 0 var(--space-md);
+  z-index: 2;
+}
+
+.hero__title {
+  margin-bottom: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.hero__brand {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: 4px;
+  display: block;
+}
+
+.hero__slogan {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 50%, var(--color-primary-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 8px;
+  line-height: 1;
+  text-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+}
+
+.hero__subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--color-text-muted);
+  max-width: 600px;
+  margin: 0 auto var(--space-lg);
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* 滚动指示器 */
+.hero__scroll-indicator {
+  position: absolute;
+  bottom: var(--space-lg);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  opacity: 0.6;
+  animation: bounce 2s infinite;
+}
+
+.scroll-text {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--color-primary), transparent);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-primary-light);
+  animation: scrollDown 2s infinite;
+}
+
+/* 关于我们区块 */
+.about {
+  background: linear-gradient(to bottom, var(--color-background), var(--color-secondary-light));
+  position: relative;
+  overflow: hidden;
+}
+
+.about::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.about__grid {
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.about__image-wrapper {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.about__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.about__image-wrapper:hover .about__image {
+  transform: scale(1.05);
+}
+
+.about__experience-badge {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: var(--color-secondary);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120px;
+  z-index: 2;
+}
+
+.about__experience-badge .number {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.about__experience-badge .text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.about__content {
+  position: relative;
+}
+
+.about__text {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.about__stats {
+  margin-top: var(--space-lg);
+}
+
+.stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  text-align: center;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-base);
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--color-primary);
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.stat-card:hover::before {
+  transform: scaleX(1);
+}
+
+.stat-card__number {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-text) 0%, var(--color-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: var(--space-xs);
+}
+
+.stat-card__label {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* 动画类 */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.delay-1 {
+  transition-delay: 0.1s;
+}
+
+.delay-2 {
+  transition-delay: 0.2s;
+}
+
+.delay-3 {
+  transition-delay: 0.3s;
+}
+
+/* 动画关键帧 */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+  60% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+@keyframes scrollDown {
+  0% {
+    top: -100%;
+  }
+  50%, 100% {
+    top: 100%;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 响应式设计 - 平板 */
+@media (min-width: 768px) {
+  .grid--2cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .grid--3cols {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .hero__actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+  
+  .nav {
+    position: static;
+    width: auto;
+    height: auto;
+    background: transparent;
+    backdrop-filter: none;
+  }
+  
+  .nav__list {
+    flex-direction: row;
+    gap: var(--space-lg);
+  }
+  
+  .nav__link {
+    font-size: 0.9rem;
+  }
+  
+  .nav__toggle {
+    display: none;
+  }
+  
+  .header__cta {
+    display: inline-flex;
+  }
+}
+
+/* 响应式设计 - 桌面 */
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 90px;
+  }
+  
+  .container {
+    padding: 0 var(--space-lg);
+  }
+  
+  .section-padding {
+    padding: var(--space-2xl) 0;
+  }
+  
+  .about__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .stat-card__number {
+    font-size: 3rem;
+  }
+}
+
+/* 响应式设计 - 大屏 */
+@media (min-width: 1280px) {
+  .container {
+    padding: 0 var(--space-xl);
+  }
+  
+  .hero__content {
+    padding: 0;
+  }
+}
+
+/* 焦点状态 - 可访问性 */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* 选择文本颜色 */
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: var(--color-text);
+}
+
+/* 减少动画偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+    </style>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<header class="header glassmorphism" id="header">
+  <div class="container header__container">
+    <a href="#home" class="logo">
+      <span class="logo__text">豆博金</span>
+      <span class="logo__subtext">DORBOGIN</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <ul class="nav__list">
+        <li class="nav__item"><a href="#home" class="nav__link active">首页</a></li>
+        <li class="nav__item"><a href="#about" class="nav__link">集团介绍</a></li>
+        <li class="nav__item"><a href="#business" class="nav__link">业务架构</a></li>
+        <li class="nav__item"><a href="#projects" class="nav__link">项目案例</a></li>
+        <li class="nav__item"><a href="#talent-apartment" class="nav__link">人才公寓</a></li>
+        <li class="nav__item"><a href="#news" class="nav__link">新闻动态</a></li>
+        <li class="nav__item"><a href="#contact" class="nav__link">联系我们</a></li>
+      </ul>
+      <button class="nav__toggle" aria-label="切换菜单" aria-expanded="false">
+        <span class="nav__toggle-line"></span>
+        <span class="nav__toggle-line"></span>
+        <span class="nav__toggle-line"></span>
+      </button>
+    </nav>
+    <a href="#contact" class="btn btn--primary header__cta">联系入口</a>
+  </div>
+</header>
+
+<main id="home" class="page page--home">
+  <section class="hero parallax-section">
+    <div class="hero__video-bg">
+      <video autoplay muted loop playsinline class="hero__video">
+        <source src="assets/hero-bg.mp4" type="video/mp4">
+      </video>
+      <div class="hero__overlay"></div>
+    </div>
+    <div class="container hero__content">
+      <h1 class="hero__title fade-up">
+        <span class="hero__brand">豆博金新零售集团</span>
+        <span class="hero__slogan">HOLD ONE</span>
+      </h1>
+      <p class="hero__subtitle fade-up delay-1">用匠心对待每一寸空间，唤醒每个商业项目独特的灵魂</p>
+      <div class="hero__actions fade-up delay-2">
+        <a href="#about" class="btn btn--primary btn--large">探索更多</a>
+        <a href="#projects" class="btn btn--outline btn--large">项目案例</a>
+      </div>
+    </div>
+    <div class="hero__scroll-indicator">
+      <span class="scroll-text">向下滚动</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <section class="about section-padding" id="about-section">
+    <div class="container">
+      <div class="grid grid--2cols about__grid">
+        <div class="about__image-wrapper fade-up">
+          <img src="assets/office-space.jpg" alt="豆博金办公环境" class="about__image">
+          <div class="about__experience-badge">
+            <span class="number" data-count="15">0</span>+
+            <span class="text">年行业经验</span>
+          </div>
+        </div>
+        <div class="about__content fade-up delay-1">
+          <div class="section-header">
+            <span class="section-tag">HOLD ONE</span>
+            <h2 class="section-title">公司简介</h2>
+          </div>
+          <p class="about__text">豆博金新零售集团立足于广州商圈体系，专注于商业空间运营与新零售业态创新。我们以"三聚空间"为核心理念，通过匠心独运的空间设计、精准的商业定位和高效的运营管理，为每一个商业项目注入独特灵魂。</p>
+          <p class="about__text">集团旗下涵盖商业地产开发、人才公寓运营、零售空间规划、商业管理咨询等六大业务板块，形成完整的产业链闭环，致力于助力建设国际消费中心城市。</p>
+          
+          <div class="about__stats grid grid--3cols">
+            <div class="stat-card">
+              <div class="stat-card__number" data-count="50">0</div>
+              <div class="stat-card__label">运营项目</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__number" data-count="120">0</div>
+              <div class="stat-card__label">合作品牌</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card__number" data-count="98">0</div>
+              <div class="stat-card__label">客户满意度%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="business-architecture section-padding bg-surface" id="business-section">
+    <div class="container">
+      <div class="section-header section-header--center fade-up">
+        <span class="section-tag">BUSINESS</span>
+        <h2 class="section-title">企业发展架构</h2>
+        <p class="section-subtitle">多个版块完善企业服务使命，高度配合形成产业链闭环</p>
+      </div>
+      
+      <div class="business-grid grid grid--3cols">
+        <article class="business-card fade-up hover-lift">
+          <div class="business-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <h3 class="business-card__title">商业空间运营</h3>
+          <p class="business-card__desc">精细化商业空间管理，提升资产价值与运营效率</p>
+        </article>
+
+        <article class="business-card fade-up delay-1 hover-lift">
+          <div class="business-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+          </div>
+          <h3 class="business-card__title">人才公寓服务</h3>
+          <p class="business-card__desc">高品质人才住房解决方案，打造城市精英生活社区</p>
+        </article>
+
+        <article class="business-card fade-up delay-2 hover-lift">
+          <div class="business-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <h3 class="business-card__title">新零售策划</h3>
+          <p class="business-card__desc">线上线下融合的新零售模式设计与落地执行</p>
+        </article>
+
+        <article class="business-card fade-up hover-lift">
+          <div class="business-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="3" y1="9" x2="21" y2="9"></line>
+              <line x1="9" y1="21" x2="9" y2="9"></line>
+            </svg>
+          </div>
+          <h3 class="business-card__title">商业规划设计</h3>
+          <p class="business-card__desc">专业商业空间规划，创造独特消费场景体验</p>
+        </article>
+
+        <article class="business-card fade-up delay-1 hover-lift">
+          <div class="business-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <h3 class="business-card__title">资产管理咨询</h3>
+          <p class="business-card__desc">全生命周期资产管理，实现商业价值最大化</p>
+        </article>
+
+        <article class="business-card fade-up delay-2 hover-lift">
+          <div class="business-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 6v6l4 2"></path>
+            </svg>
+          </div>
+          <h3 class="business-card__title">产业投资孵化</h3>
+          <p class="business-card__desc">挖掘优质商业项目，提供资金与资源双重支持</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-project parallax-section" id="featured-project">
+    <div class="featured-project__bg">
+      <img src="assets/talent-apartment-hero.jpg" alt="海珠仑头人才公寓" class="featured-project__image">
+      <div class="featured-project__overlay"></div>
+    </div>
+    <div class="container featured-project__content">
+      <div class="featured-project__label">重点项目</div>
+      <span class="featured-project__number">04</span>
+      <h2 class="featured-project__title">海珠仑头人才公寓项目</h2>
+      <p class="featured-project__desc">立足广州海珠区核心地段，打造集居住、办公、社交于一体的高端人才社区，为城市新青年提供理想生活空间。</p>
+      <a href="#talent-apartment" class="btn btn--primary btn--large">查看详情</a>
+    </div>
+  </section>
+
+  <section class="layout-concept section-padding">
+    <div class="container">
+      <div class="concept-content fade-up">
+        <div class="concept-number">24</div>
+        <div class="concept-text">
+          <h2 class="concept-title">布局理念</h2>
+          <p class="concept-slogan">立足广州商圈体系<br>助力建设国际消费中心城市</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects-grid section-padding bg-surface" id="projects-section">
+    <div class="container">
+      <div class="section-header section-header--center fade-up">
+        <span class="section-tag">PROJECTS</span>
+        <h2 class="section-title">项目案例</h2>
+      </div>
+      
+      <div class="filter-tabs fade-up">
+        <button class="filter-tab active" data-filter="all">全部</button>
+        <button class="filter-tab" data-filter="commercial">商业地产</button>
+        <button class="filter-tab" data-filter="apartment">人才公寓</button>
+        <button class="filter-tab" data-filter="retail">零售空间</button>
+      </div>
+
+      <div class="projects-list grid grid--3cols">
+        <article class="project-card" data-category="apartment">
+          <div class="project-card__image-wrapper">
+            <img src="assets/project-1.jpg" alt="天河智慧城人才公寓" class="project-card__image">
+            <div class="project-card__overlay">
+              <a href="#" class="btn btn--white">查看详情</a>
+            </div>
+          </div>
+          <div class="project-card__content">
+            <span class="project-card__category">人才公寓</span>
+            <h3 class="project-card__title">天河智慧城人才公寓</h3>
+            <p class="project-card__location">广州 · 天河区</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="commercial">
+          <div class="project-card__image-wrapper">
+            <img src="assets/project-2.jpg" alt="珠江新城商业综合体" class="project-card__image">
+            <div class="project-card__overlay">
+              <a href="#" class="btn btn--white">查看详情</a>
+            </div>
+          </div>
+          <div class="project-card__content">
+            <span class="project-card__category">商业地产</span>
+            <h3 class="project-card__title">珠江新城商业综合体</h3>
+            <p class="project-card__location">广州 · 珠江新城</p>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="retail">
+          <div class="project-card__image-wrapper">
+            <img src="assets/project-3.jpg" alt="北京路新零售体验中心" class="project-card__image">
+            <div class="project-card__overlay">
+              <a href="#" class="btn btn--white">查看详情</a>
+            </div>
+          </div>
+          <div class="project-card__content">
+            <span class="project-card__category">零售空间</span>
+            <h3 class="project-card__title">北京路新零售体验中心</h3>
+            <p class="project-card__location">广州 · 越秀区</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="about" class="page page--subpage" style="display: none;">
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-hero__title">集团介绍</h1>
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <ol class="breadcrumb__list">
+          <li class="breadcrumb__item"><a href="#home">首页</a></li>
+          <li class="breadcrumb__item active" aria-current="page">集团介绍</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="company-intro section-padding">
+    <div class="container">
+      <div class="grid grid--2cols">
+        <div class="intro-content">
+          <h2 class="section-title">关于豆博金</h2>
+          <p>豆博金新零售集团成立于2009年，总部位于广州，是一家专注于商业空间运营与新零售业态创新的综合性企业集团。经过十五年的发展，集团已形成以"三聚空间"为核心的业务体系，涵盖商业空间运营、人才公寓服务、新零售策划、商业规划设计、资产管理咨询及产业投资孵化六大板块。</p>
+          <p>集团始终秉承"HOLD ONE"的品牌理念，用匠心对待每一寸空间，致力于唤醒每个商业项目独特的灵魂。我们深信，优秀的商业空间不仅是建筑的集合，更是生活方式的呈现和城市文化的载体。</p>
+        </div>
+        <div class="intro-timeline">
+          <div class="timeline">
+            <div class="timeline__item">
+              <div class="timeline__year">2009</div>
+              <div class="timeline__content">公司成立，开启商业空间运营之路</div>
+            </div>
+            <div class="timeline__item">
+              <div class="timeline__year">2015</div>
+              <div class="timeline__content">拓展人才公寓业务，打造首批青年社区</div>
+            </div>
+            <div class="timeline__item">
+              <div class="timeline__year">2020</div>
+              <div class="timeline__content">启动新零售战略，构建产业链闭环</div>
+            </div>
+            <div class="timeline__item">
+              <div class="timeline__year">2024</div>
+              <div class="timeline__content">布局大湾区，助力国际消费中心城市建设</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="culture section-padding bg-surface">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <h2 class="section-title">企业文化</h2>
+      </div>
+      <div class="culture-grid grid grid--3cols">
+        <div class="culture-card">
+          <h3>匠心精神</h3>
+          <p>精益求精，追求极致，对每个项目倾注全部热情与专业</p>
+        </div>
+        <div class="culture-card">
+          <h3>创新驱动</h3>
+          <p>拥抱变化，持续创新，引领商业空间与零售行业发展</p>
+        </div>
+        <div class="culture-card">
+          <h3>共赢生态</h3>
+          <p>构建开放合作平台，与合作伙伴、客户、社区共创价值</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="team section-padding">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <h2 class="section-title">核心团队</h2>
+      </div>
+      <div class="team-grid grid grid--4cols">
+        <div class="team-card">
+          <img src="assets/team-1.jpg" alt="创始人" class="team-card__image">
+          <h3 class="team-card__name">张明远</h3>
+          <p class="team-card__title">集团董事长兼CEO</p>
+        </div>
+        <div class="team-card">
+          <img src="assets/team-2.jpg" alt="运营总监" class="team-card__image">
+          <h3 class="team-card__name">李雅婷</h3>
+          <p class="team-card__title">首席运营官</p>
+        </div>
+        <div class="team-card">
+          <img src="assets/team-3.jpg" alt="设计总监" class="team-card__image">
+          <h3 class="team-card__name">王建华</h3>
+          <p class="team-card__title">设计总监</p>
+        </div>
+        <div class="team-card">
+          <img src="assets/team-4.jpg" alt="投资总监" class="team-card__image">
+          <h3 class="team-card__name">陈思源</h3>
+          <p class="team-card__title">投资发展总监</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="business" class="page page--subpage" style="display: none;">
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-hero__title">业务架构</h1>
+      <nav class="breadcrumb">
+        <ol class="breadcrumb__list">
+          <li class="breadcrumb__item"><a href="#home">首页</a></li>
+          <li class="breadcrumb__item active">业务架构</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="business-overview section-padding">
+    <div class="container">
+      <div class="ecosystem-diagram">
+        <div class="ecosystem-center">
+          <span>三聚空间</span>
+          <small>产业链闭环</small>
+        </div>
+        <div class="ecosystem-nodes">
+          <div class="ecosystem-node">商业空间运营</div>
+          <div class="ecosystem-node">人才公寓服务</div>
+          <div class="ecosystem-node">新零售策划</div>
+          <div class="ecosystem-node">商业规划设计</div>
+          <div class="ecosystem-node">资产管理咨询</div>
+          <div class="ecosystem-node">产业投资孵化</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="business-details section-padding bg-surface">
+    <div class="container">
+      <div class="accordion">
+        <div class="accordion__item">
+          <button class="accordion__header">商业空间运营</button>
+          <div class="accordion__content">
+            <p>通过精细化运营管理和数字化手段，提升商业空间的资产价值和运营效率。我们提供从前期定位、招商策划到后期运营管理的全链条服务，确保每个项目都能实现可持续的商业成功。</p>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__header">人才公寓服务</button>
+          <div class="accordion__content">
+            <p>聚焦城市新青年和新市民群体，打造高品质、智能化、社群化的人才公寓产品。提供灵活的居住解决方案，配套共享办公、社交空间和生活服务，构建城市人才生活新生态。</p>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__header">新零售策划</button>
+          <div class="accordion__content">
+            <p>整合线上线下资源，为品牌提供全渠道新零售解决方案。包括门店数字化改造、私域流量运营、供应链优化及会员体系建设，帮助传统零售实现转型升级。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="projects" class="page page--subpage" style="display: none;">
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-hero__title">项目案例</h1>
+      <nav class="breadcrumb">
+        <ol class="breadcrumb__list">
+          <li class="breadcrumb__item"><a href="#home">首页</a></li>
+          <li class="breadcrumb__item active">项目案例</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="project-gallery section-padding">
+    <div class="container">
+      <div class="filter-bar">
+        <button class="filter-btn active">全部项目</button>
+        <button class="filter-btn">商业地产</button>
+        <button class="filter-btn">人才公寓</button>
+        <button class="filter-btn">零售空间</button>
+      </div>
+      
+      <div class="masonry-grid">
+        <div class="masonry-item">
+          <img src="assets/project-large-1.jpg" alt="海珠仑头人才公寓">
+          <div class="masonry-item__info">
+            <h3>海珠仑头人才公寓</h3>
+            <p>广州市重点人才安居工程</p>
+          </div>
+        </div>
+        <div class="masonry-item">
+          <img src="assets/project-large-2.jpg" alt="番禺万博商业广场">
+          <div class="masonry-item__info">
+            <h3>番禺万博商业广场</h3>
+            <p>区域商业地标综合体</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="talent-apartment" class="page page--subpage" style="display: none;">
+  <section class="project-hero-full">
+    <img src="assets/apartment-hero.jpg" alt="海珠仑头人才公寓全景" class="project-hero-full__image">
+    <div class="project-hero-full__content">
+      <span class="project-tag">重点项目 04</span>
+      <h1 class="project-hero-full__title">海珠仑头人才公寓</h1>
+      <p class="project-hero-full__subtitle">广州海珠 · 仑头路</p>
+    </div>
+  </section>
+
+  <section class="project-info section-padding">
+    <div class="container">
+      <div class="grid grid--2cols">
+        <div class="project-details">
+          <h2 class="section-title">项目详情</h2>
+          <dl class="detail-list">
+            <dt>项目位置</dt>
+            <dd>广州市海珠区仑头路</dd>
+            <dt>建筑面积</dt>
+            <dd>85,000平方米</dd>
+            <dt>房间数量</dt>
+            <dd>1,200套精装公寓</dd>
+            <dt>配套设施</dt>
+            <dd>共享办公、健身房、社区商业、幼儿园</dd>
+          </dl>
+        </div>
+        <div class="project-description">
+          <h3>打造湾区人才安居新标杆</h3>
+          <p>海珠仑头人才公寓是豆博金新零售集团倾力打造的大型人才安居社区，位于琶洲数字经济试验区辐射圈内。项目采用"居住+办公+社交"的复合型空间设计理念，为粤港澳大湾区高层次人才提供高品质居住环境。</p>
+          <p>公寓配备智能家居系统、24小时管家服务及丰富的公共活动空间，致力于打造有温度、有品质、有活力的青年社区。</p>
+          <a href="#contact" class="btn btn--primary">预约看房</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="project-gallery-section section-padding bg-surface">
+    <div class="container">
+      <h2 class="section-title section-title--center">项目实景</h2>
+      <div class="gallery-grid">
+        <img src="assets/apt-1.jpg" alt="公寓大堂" class="gallery-img">
+        <img src="assets/apt-2.jpg" alt="样板间" class="gallery-img">
+        <img src="assets/apt-3.jpg" alt="共享空间" class="gallery-img">
+        <img src="assets/apt-4.jpg" alt="健身房" class="gallery-img">
+      </div>
+    </div>
+  </section>
+
+  <section class="application-cta section-padding">
+    <div class="container text-center">
+      <h2 class="section-title">申请入驻</h2>
+      <p class="section-subtitle">欢迎符合条件的高层次人才申请入住</p>
+      <a href="#contact" class="btn btn--primary btn--large">立即咨询</a>
+    </div>
+  </section>
+</main>
+
+<main id="news" class="page page--subpage" style="display: none;">
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="page-hero__title">新闻动态</h1>
+    </div>
+  </section>
+
+  <section class="news-section section-padding">
+    <div class="container">
+      <div class="grid grid--3cols">
+        <div class="grid-col--2">
+          <article class="featured-news">
+            <img src="assets/news-featured.jpg" alt="集团战略发布会">
+            <div class="featured-news__content">
+              <span class="news-date">2024-01-15</span>
+              <h2>豆博金集团发布2024年度战略规划</h2>
+              <p>集团宣布将深度参与广州国际消费中心城市建设，未来三年计划新增运营商业面积50万平方米...</p>
+              <a href="#" class="read-more">阅读全文</a>
+            </div>
+          </article>
+          
+          <div class="news-list">
+            <article class="news-item">
+              <div class="news-item__date">
+                <span class="day">12</span>
+                <span class="month">01月</span>
+              </div>
+              <div class="news-item__content">
+                <h3>海珠仑头人才公寓首批住户正式入住</h3>
+                <p>首批200套公寓迎来新主人，入住率高达95%...</p>
+              </div>
+            </article>
+            <article class="news-item">
+              <div class="news-item__date">
+                <span class="day">08</span>
+                <span class="month">12月</span>
+              </div>
+              <div class="news-item__content">
+                <h3>集团荣获"2023年度优秀商业运营商"称号</h3>
+                <p
+    <script>
+(function() {
+  'use strict';
+  
+  const config = {
+    headerHeight: 80,
+    scrollThreshold: 50,
+    particleCount: window.innerWidth < 768 ? 25 : 50,
+    particleColors: ['#C9A227', '#D4AF37', '#F4D03F', '#B8860B'],
+    connectionDistance: 120
+  };
+
+  const header = document.getElementById('header');
+  const navToggle = document.querySelector('.nav__toggle');
+  const navList = document.querySelector('.nav__list');
+  const navLinks = document.querySelectorAll('.nav__link');
+  const sections = document.querySelectorAll('section[id]');
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initHeader();
+    initMobileMenu();
+    initSmoothScroll();
+    initScrollAnimations();
+    initParallax();
+    initParticles();
+    initScrollSpy();
+    initForms();
+    initCounters();
+  });
+
+  function initHeader() {
+    let lastScroll = 0;
+    let ticking = false;
+    
+    const updateHeader = () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > config.scrollThreshold) {
+        header.classList.add('scrolled');
+        header.style.background = 'rgba(15, 23, 42, 0.95)';
+        header.style.backdropFilter = 'blur(20px)';
+        header.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.3)';
+      } else {
+        header.classList.remove('scrolled');
+        header.style.background = 'rgba(15, 23, 42, 0.7)';
+        header.style.boxShadow = '0 8px 32px 0 rgba(0, 0, 0, 0.37)';
+      }
+      
+      if (currentScroll > lastScroll && currentScroll > 200) {
+        header.style.transform = 'translateY(-100%)';
+      } else {
+        header.style.transform = 'translateY(0)';
+      }
+      
+      lastScroll = currentScroll;
+      ticking = false;
+    };
+    
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateHeader);
+        ticking = true;
+      }
+    }, { passive: true });
+  }
+
+  function initMobileMenu() {
+    if (!navToggle) return;
+    
+    const toggleMenu = () => {
+      const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', !isExpanded);
+      navToggle.classList.toggle('active');
+      navList.classList.toggle('open');
+      document.body.classList.toggle('menu-open');
+      
+      const lines = navToggle.querySelectorAll('.nav__toggle-line');
+      if (!isExpanded) {
+        lines[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+        lines[1].style.opacity = '0';
+        lines[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+      } else {
+        lines[0].style.transform = 'none';
+        lines[1].style.opacity = '1';
+        lines[2].style.transform = 'none';
+      }
+    };
+    
+    navToggle.addEventListener('click', toggleMenu);
+    
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (navList.classList.contains('open')) toggleMenu();
+      });
+    });
+    
+    document.addEventListener('click', (e) => {
+      if (!header.contains(e.target) && navList.classList.contains('open')) {
+        toggleMenu();
+      }
+    });
+    
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navList.classList.contains('open')) toggleMenu();
+    });
+  }
+
+  function initSmoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (!targetElement) return;
+        
+        const headerOffset = header.offsetHeight || config.headerHeight;
+        const elementPosition = targetElement.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+      });
+    });
+  }
+
+  function initScrollAnimations() {
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px 0px -50px 0px',
+      threshold: 0.1
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }, index * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    
+    const animatedElements = document.querySelectorAll('.fade-up, .fade-in, .slide-in-left, .slide-in-right, .scale-in');
+    animatedElements.forEach(el => {
+      if (!el.classList.contains('visible')) {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+        observer.observe(el);
+      }
+    });
+  }
+
+  function initParallax() {
+    const heroVideo = document.querySelector('.hero__video');
+    const heroOverlay = document.querySelector('.hero__overlay');
+    
+    const handleParallax = () => {
+      const scrolled = window.pageYOffset;
+      const rate = scrolled * 0.5;
+      
+      if (heroVideo && scrolled < window.innerHeight) {
+        heroVideo.style.transform = `translateY(${rate}px) scale(${1 + scrolled * 0.0005})`;
+        if (heroOverlay) {
+          heroOverlay.style.opacity = 0.4 + (scrolled / window.innerHeight) * 0.4;
+        }
+      }
+    };
+    
+    window.addEventListener('scroll', handleParallax, { passive: true });
+  }
+
+  function initParticles() {
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    
+    const canvas = document.createElement('canvas');
+    canvas.className = 'particles-canvas';
+    canvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;';
+    hero.insertBefore(canvas, hero.firstChild);
+    
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationId;
+    let mouse = { x: null, y: null, radius: 100 };
+    
+    const resize = () => {
+      canvas.width = hero.offsetWidth;
+      canvas.height = hero.offsetHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    
+    hero.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+    
+    hero.addEventListener('mouseleave', () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
+    
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+        this.color = config.particleColors[Math.floor(Math.random() * config.particleColors.length)];
+        this.opacity = Math.random() * 0.6 + 0.2;
+      }
+      
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+        
+        if (mouse.x != null) {
+          let dx = mouse.x - this.x;
+          let dy = mouse.y - this.y;
+          let distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < mouse.radius) {
+            const force = (mouse.radius - distance) / mouse.radius;
+            const directionX = (dx / distance) * force * 2;
+            const directionY = (dy / distance) * force * 2;
+            this.x -= directionX;
+            this.y -= directionY;
+          }
+        }
+      }
+      
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = this.opacity;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+    
+    const init = () => {
+      particles = [];
+      for (let i = 0; i < config.particleCount; i++) {
+        particles.push(new Particle());
+      }
+    };
+    init();
+    
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          
+          if (distance < config.connectionDistance) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(201, 162, 39, ${0.2 * (1 - distance / config.connectionDistance)})`;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+        particles[i].update();
+        particles[i].draw();
+      }
+      
+      animationId = requestAnimationFrame(animate);
+    };
+    animate();
+    
+    window.addEventListener('beforeunload', () => cancelAnimationFrame(animationId));
+  }
+
+  function initScrollSpy() {
+    const observerOptions = {
+      rootMargin: '-20% 0px -70% 0px',
+      threshold: 0
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${id}`) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }, observerOptions);
+    
+    sections.forEach(section => observer.observe(section));
+  }
+
+  function initForms() {
+    const forms = document.querySelectorAll('form');
+    
+    forms.forEach(form => {
+      const inputs = form.querySelectorAll('input, textarea, select');
+      
+      inputs.forEach(input => {
+        input.addEventListener('focus', () => {
+          input.parentElement.classList.add('focused');
+        });
+        
+        input.addEventListener('blur', () => {
+          input.parentElement.classList.remove('focused');
+          if (input.value.trim()) {
+            input.parentElement.classList.add('filled');
+          } else {
+            input.parentElement.classList.remove('filled');
+          }
+        });
+        
+        if (input.type === 'email') {
+          input.addEventListener('input', () => {
+            const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value);
+            input.style.borderColor = isValid ? '#C9A227' : '';
+          });
+        }
+      });
+      
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span style="display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite;margin-right:8px;"></span>提交中...';
+        
+        try {
+          await new Promise(resolve => setTimeout(resolve, 1500));
+          submitBtn.innerHTML = '提交成功';
+          submitBtn.style.background = '#22c55e';
+          
+          setTimeout(() => {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+            submitBtn.style.background = '';
+            form.reset();
+            inputs.forEach(input => input.parentElement.classList.remove('filled'));
+          }, 2000);
+        } catch (error) {
+          submitBtn.innerHTML = '提交失败';
+          submitBtn.style.background = '#ef4444';
+          setTimeout(() => {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+            submitBtn.style.background = '';
+          }, 2000);
+        }
+      });
+    });
+    
+    const style = document.createElement('style');
+    style.textContent = '@keyframes spin { to { transform: rotate(360deg); }
+    </script>
+</body>
+</html>

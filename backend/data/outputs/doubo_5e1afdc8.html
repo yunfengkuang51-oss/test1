@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="由 AI 智能生成的网站">
+    <title>AI Generated Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Lato:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --primary: #FF9900;
+    --secondary: #00A0E9;
+    --background: #FFFFFF;
+    --surface: #F8F8F8;
+    --text: #333333;
+    --accent: #FF5733;
+    --heading-font: 'Poppins', sans-serif;
+    --body-font: 'Lato', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--body-font);
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background-color: var(--surface);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.logo img {
+    height: 50px;
+    width: auto;
+}
+
+.navigation ul {
+    list-style-type: none;
+    display: flex;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: var(--text);
+    padding: 10px 15px;
+    transition: color 0.3s;
+}
+
+.navigation a:hover,
+.navigation a:focus {
+    color: var(--accent);
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--primary);
+    border-radius: 5px;
+}
+
+.search input {
+    border: none;
+    padding: 8px;
+    width: 200px;
+}
+
+.search button {
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.search button:hover {
+    color: var(--accent);
+}
+
+.hero {
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    color: var(--background);
+    padding: 100px 0;
+    text-align: center;
+}
+
+.hero h1 {
+    font-family: var(--heading-font);
+    font-size: 3rem;
+    margin-bottom: 50px;
+}
+
+.banner img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    animation: bannerMove 20s infinite linear;
+}
+
+.introduction,
+.core-values,
+.solutions,
+.projects,
+.team,
+.contact {
+    padding: 50px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.introduction > div,
+.contact div {
+    flex: 1;
+    text-align: center;
+}
+
+.introduction img,
+.project img,
+.profile-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 5px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.value-card,
+.solution-block,
+.project,
+.profile-card {
+    background-color: var(--surface);
+    padding: 20px;
+    text-align: center;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.value-card:hover,
+.solution-block:hover,
+.project:hover,
+.profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.values-grid,
+.solutions-grid,
+.project-grid,
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.contact-info h2,
+.contact-info p,
+.team h2,
+.projects h2,
+.core-values h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.map img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+footer {
+    background-color: var(--surface);
+    padding: 20px 0;
+    text-align: center;
+}
+
+.footer-navigation {
+    margin: 20px 0;
+}
+
+.footer-navigation ul {
+    list-style-type: none;
+    display: inline-flex;
+    gap: 20px;
+}
+
+.footer-navigation a {
+    text-decoration: none;
+    color: var(--text);
+    transition: color 0.3s;
+}
+
+.footer-navigation a:hover,
+.footer-navigation a:focus {
+    color: var(--accent);
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .navigation {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .navigation ul {
+        width: 100%;
+    }
+
+    .navigation a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 10px;
+    }
+
+    .introduction,
+    .core-values,
+    .solutions,
+    .projects,
+    .team,
+    .contact {
+        flex-direction: column;
+    }
+
+    .introduction > div,
+    .contact div {
+        width: 100%;
+    }
+}
+
+@keyframes bannerMove {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+    </style>
+</head>
+<body>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+<div class="container">
+  <header>
+    <div class="navbar">
+      <div class="logo">
+        <img src="path-to-logo" alt="豆博金新零售集团">
+      </div>
+      <nav class="navigation">
+        <ul>
+          <li><a href="#">首页</a></li>
+          <li><a href="#">关于我们</a></li>
+          <li><a href="#">服务与解决方案</a></li>
+          <li><a href="#">项目案例</a></li>
+          <li><a href="#">团队</a></li>
+          <li><a href="#">联系我们</a></li>
+        </ul>
+      </nav>
+      <div class="search">
+        <input type="text" placeholder="搜索...">
+        <button type="submit">搜索</button>
+      </div>
+    </div>
+  </header>
+  
+  <section class="hero">
+    <div class="slogan">
+      <h1>立足广州商圈体系，助力建设国际消费中心城市</h1>
+    </div>
+    <div class="banner">
+      <img src="path-to-banner" alt="滚动横幅">
+    </div>
+  </section>
+  
+  <section class="introduction">
+    <div class="left">
+      <img src="path-to-company-image" alt="公司简介">
+    </div>
+    <div class="right">
+      <h2>用匠心对待每一寸空间；</h2>
+      <p>豆博金新零售集团公司介绍 HOLD ONE</p>
+      <p>多个版块完善企业服务使命，高度配合形成产业链闭环。三 聚空 间。</p>
+    </div>
+  </section>
+  
+  <section class="core-values">
+    <h2>核心价值与公司理念</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <h3>专注</h3>
+        <p>致力于每个商业项目的独特灵魂</p>
+      </div>
+      <div class="value-card">
+        <h3>专业</h3>
+        <p>提供专业的新零售集团公司服务</p>
+      </div>
+      <div class="value-card">
+        <h3>创新</h3>
+        <p>持续发展，适应市场变化</p>
+      </div>
+    </div>
+  </section>
+  
+  <section class="solutions">
+    <h2>企业服务解决方案</h2>
+    <div class="solutions-grid">
+      <div class="solution-block">
+        <h3>新零售解决方案</h3>
+        <p>提供全方位的新零售技术解决方案</p>
+      </div>
+      <div class="solution-block">
+        <h3>物流优化</h3>
+        <p>提高物流效率，降低成本</p>
+      </div>
+      <div class="solution-block">
+        <h3>市场分析</h3>
+        <p>数据分析，市场预测</p>
+      </div>
+    </div>
+  </section>
+  
+  <section class="projects">
+    <h2>重点项目展示</h2>
+    <div class="project-grid">
+      <div class="project">
+        <img src="path-to-project-image" alt="重点项目">
+        <h3>海珠仑头人才公寓项目</h3>
+      </div>
+      <div class="project">
+        <img src="path-to-project-image" alt="重点项目">
+        <h3>商业空间设计项目</h3>
+      </div>
+      <div class="project">
+        <img src="path-to-project-image" alt="重点项目">
+        <h3>城市商圈升级项目</h3>
+      </div>
+    </div>
+  </section>
+  
+  <section class="team">
+    <h2>团队介绍</h2>
+    <div class="team-grid">
+      <div class="profile-card">
+        <img src="path-to-team-image" alt="团队成员">
+        <h3>团队成员名</h3>
+        <p>职位描述</p>
+      </div>
+      <div class="profile-card">
+        <img src="path-to-team-image" alt="团队成员">
+        <h3>团队成员名</h3>
+        <p>职位描述</p>
+      </div>
+      <div class="profile-card">
+        <img src="path-to-team-image" alt="团队成员">
+        <h3>团队成员名</h3>
+        <p>职位描述</p>
+      </div>
+    </div>
+  </section>
+  
+  <section class="contact">
+    <div class="contact-info">
+      <h2>联系我们</h2>
+      <p>联系方式：xxx-xxx-xxxx</p>
+      <p>邮箱：info@douboji.com</p>
+    </div>
+    <div class="map">
+      <img src="path-to-map" alt="公司地图">
+    </div>
+  </section>
+  
+  <footer>
+    <p>版权信息 © 豆博金新零售集团</p>
+    <nav class="footer-navigation">
+      <ul>
+        <li><a href="#">隐私政策</a></li>
+        <li><a href="#">服务条款</a></li>
+        <li><a href="#">帮助中心</a></li>
+      </ul>
+    </nav>
+  </footer>
+</div>
+    <script>
+// Intersection Observer for scroll animations
+document.addEventListener("DOMContentLoaded", function() {
+  var observer = new Intersection Observer(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate');
+      } else {
+        entry.target.classList.remove('animate');
+      }
+    });
+  }, {
+    threshold: 0.5
+  });
+
+  var elements = document.querySelectorAll('section');
+  elements.forEach(function(el) {
+    observer.observe(el);
+  });
+});
+
+// Smooth scroll on navigation click
+document.querySelectorAll('.navigation a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+
+    document.querySelector(this.getAttribute('href')).scrollIntoView({
+      behavior: 'smooth'
+    });
+  });
+});
+
+// Mobile menu toggle
+var mobileMenu = document.querySelector('.mobile-menu');
+var mobileMenuButton = document.querySelector('.menu-button');
+var mobileMenuItems = document.querySelectorAll('.mobile-menu .navigation li');
+
+mobileMenuButton.addEventListener('click', function() {
+  mobileMenu.classList.toggle('open');
+});
+
+mobileMenuItems.forEach(function(item) {
+  item.addEventListener('click', function() {
+    mobileMenu.classList.remove('open');
+  });
+});
+
+// Form interactions
+document.querySelectorAll('input[type="text"], button[type="submit"]').forEach(item => {
+  item.addEventListener('focus', function() {
+    this.parentNode.classList.add('focus');
+  });
+
+  item.addEventListener('blur', function() {
+    this.parentNode.classList.remove('focus');
+  });
+});
+
+// Particle Effects or other visual enhancements can be added here if needed
+    </script>
+</body>
+</html>

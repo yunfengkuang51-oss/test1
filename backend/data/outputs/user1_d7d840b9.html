@@ -1,0 +1,2159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="由 AI 智能生成的网站">
+    <title>AI Generated Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+:root {
+  --color-primary: #2E7D32;
+  --color-primary-dark: #1B5E20;
+  --color-primary-light: #4CAF50;
+  --color-secondary: #F9A825;
+  --color-secondary-light: #FBC02D;
+  --color-background: #FAFAF8;
+  --color-surface: #FFFFFF;
+  --color-text: #1B1B1B;
+  --color-text-muted: #616161;
+  --color-accent: #66BB6A;
+  --color-accent-light: #E8F5E9;
+  
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+  
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+  --shadow-glow: 0 0 20px rgba(46,125,50,0.15);
+  
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 600ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  
+  --container-max: 1280px;
+  --header-height: 80px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-base: 0ms;
+    --transition-slow: 0ms;
+    --transition-bounce: 0ms;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--spacing-sm);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 var(--spacing-md);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Header Styles */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(46, 125, 50, 0.08);
+  z-index: 1000;
+  transition: var(--transition-base);
+}
+
+.site-header.scrolled {
+  box-shadow: var(--shadow-md);
+  height: 72px;
+}
+
+.header-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  text-decoration: none;
+  color: var(--color-primary);
+  transition: var(--transition-fast);
+}
+
+.logo-link:hover {
+  transform: translateY(-2px);
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.main-nav {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .main-nav {
+    display: block;
+  }
+}
+
+.nav-list {
+  display: flex;
+  list-style: none;
+  gap: var(--spacing-sm);
+  align-items: center;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border-radius: var(--radius-full);
+  transition: var(--transition-fast);
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-primary);
+  background-color: var(--color-accent-light);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition: var(--transition-base);
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 60%;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.cart-trigger {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  color: var(--color-text);
+  border-radius: var(--radius-full);
+  transition: var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-trigger:hover {
+  background-color: var(--color-accent-light);
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.cart-count {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: var(--color-secondary);
+  color: var(--color-surface);
+  font-size: 0.75rem;
+  font-weight: 600;
+  min-width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  transition: var(--transition-bounce);
+}
+
+.cart-trigger.bounce .cart-count {
+  animation: cartBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes cartBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+}
+
+.mobile-menu-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
+  color: var(--color-text);
+}
+
+@media (min-width: 1024px) {
+  .mobile-menu-toggle {
+    display: none;
+  }
+}
+
+.hamburger-line {
+  width: 24px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: var(--transition-base);
+  transform-origin: center;
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-top: calc(-1 * var(--header-height));
+  padding-top: var(--header-height);
+}
+
+.hero-bg-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.hero-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  animation: kenBurns 20s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurns {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  z-index: -1;
+}
+
+.hero-content-wrapper {
+  width: 100%;
+  padding: var(--spacing-md) 0;
+}
+
+.hero-container {
+  text-align: center;
+  color: white;
+  max-width: 900px;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  letter-spacing: -0.02em;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 300;
+  margin-bottom: var(--spacing-md);
+  opacity: 0.95;
+  line-height: 1.7;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-cta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .hero-cta {
+    flex-direction: row;
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: white;
+  box-shadow: 0 4px 14px rgba(46, 125, 50, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(46, 125, 50, 0.45);
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-primary) 100%);
+}
+
+.btn-outline {
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255,255,255,0.8);
+  backdrop-filter: blur(4px);
+}
+
+.btn-outline:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: white;
+  transform: translateY(-3px);
+}
+
+.btn-large {
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+}
+
+.btn-icon {
+  transition: transform var(--transition-fast);
+}
+
+.btn:hover .btn-icon {
+  transform: translateX(4px);
+}
+
+/* Leaf Decorations */
+.leaf-decoration {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: var(--color-accent);
+  opacity: 0.6;
+  border-radius: 0 100% 0 100%;
+  pointer-events: none;
+  filter: blur(0.5px);
+}
+
+.leaf-1 {
+  top: 20%;
+  left: 10%;
+  animation: float 6s ease-in-out infinite, sway 4s ease-in-out infinite alternate;
+  transform: rotate(45deg);
+}
+
+.leaf-2 {
+  bottom: 30%;
+  right: 15%;
+  width: 30px;
+  height: 30px;
+  background: var(--color-secondary);
+  opacity: 0.5;
+  animation: float 8s ease-in-out infinite 1s, sway 5s ease-in-out infinite alternate-reverse;
+  transform: rotate(-30deg);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(45deg); }
+  50% { transform: translateY(-20px) rotate(50deg); }
+}
+
+@keyframes sway {
+  0% { margin-left: 0; }
+  100% { margin-left: 15px; }
+}
+
+/* Features Section */
+.features-section {
+  padding: var(--spacing-xl) 0;
+  background: var(--color-surface);
+  position: relative;
+}
+
+.features-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(46,125,50,0.1), transparent);
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+}
+
+@media (min-width: 640px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .features-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-sm);
+  }
+}
+
+.feature-card {
+  text-align: center;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  transition: var(--transition-base);
+  background: var(--color-surface);
+  border: 1px solid rgba(46, 125, 50, 0.08);
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+  border-color: rgba(46, 125, 50, 0.2);
+}
+
+.feature-icon-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-sm);
+  transition: var(--transition-base);
+  background: var(--color-accent-light);
+}
+
+.feature-card:hover .feature-icon-wrapper {
+  transform: scale(1.1) rotate(5deg);
+  background: var(--color-primary);
+}
+
+.feature-card:hover .feature-icon {
+  stroke: white;
+}
+
+.feature-icon {
+  transition: var(--transition-base);
+}
+
+.feature-title {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-text);
+}
+
+.feature-card p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Products Section */
+.products-section {
+  padding: var(--spacing-xl) 0;
+  background: linear-gradient(to bottom, var(--color-background), var(--color-surface));
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-text);
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  color: var(--color-text-muted);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+@media (min-width: 640px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.product-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-base);
+  position: relative;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+
+.product-card:hover {
+  transform: translateY(-12px);
+  box-shadow: var(--shadow-xl), var(--shadow-glow);
+}
+
+.product-image-wrapper {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--color-accent-light);
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.08);
+}
+
+.product-badge {
+  position: absolute;
+  top: var(--spacing-xs);
+  left: var(--spacing-xs);
+  background: var(--color-secondary);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.product-quick-view {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--transition-base);
+  backdrop-filter: blur(2px);
+}
+
+.product-card:hover .product-quick-view {
+  opacity: 1;
+}
+
+.btn-quick-view {
+  background: white;
+  color: var(--color-text);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  transform: translateY(10px);
+  transition: var(--transition-base);
+  border: none;
+  cursor: pointer;
+}
+
+.product-card:hover .btn-quick-view {
+  transform: translateY(0);
+}
+
+.product-info {
+  padding: var(--spacing-sm);
+}
+
+.product-title {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+  color: var(--color-text);
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--spacing-xs);
+}
+
+.product-price {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--color-primary);
+}
+
+.btn-add-cart {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-light);
+  border: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-base);
+}
+
+.btn-add-cart:hover {
+  background: var(--color-primary);
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Story Section */
+.story-section {
+  padding: var(--spacing-xl) 0;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .story-grid {
+    grid-template-columns: 6fr 4fr;
+    gap: var(--spacing-xl);
+  }
+}
+
+.story-image-wrapper {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+
+.story-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: var(--transition-slow);
+}
+
+.story-image-wrapper:hover .story-image {
+  transform: scale(1.03);
+}
+
+.story-content {
+  padding: var(--spacing-sm) 0;
+}
+
+.story-label {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  margin-bottom: var(--spacing-xs);
+}
+
+.story-title {
+  font-size: clamp(2rem, 3vw, 2.5rem);
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-text);
+}
+
+.story-text {
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-sm);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.story-features {
+  list-style: none;
+  margin: var(--spacing-md) 0;
+}
+
+.story-features li {
+  padding: 0.5rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+  color: var(--color-text);
+}
+
+.story-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* Testimonials */
+.testimonials-section {
+  padding: var(--spacing-xl) 0;
+  background: linear-gradient(135deg, var(--color-accent-light) 0%, var(--color-background) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonials-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(102,187,106,0.1) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 768px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.testimonial-card {
+  background: var(--color-surface);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-base);
+  position: relative;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+}
+
+.testimonial-card::before {
+  content: '"';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  color: var(--color-accent-light);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.testimonial-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  margin-bottom: var(--spacing-sm);
+}
+
+.testimonial-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 3px solid var(--color-accent-light);
+}
+
+.testimonial-meta {
+  flex: 1;
+}
+
+.testimonial-name {
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 0.25rem;
+}
+
+.testimonial-rating {
+  display: flex;
+  gap: 2px;
+  color: var(--color-secondary);
+}
+
+.testimonial-text {
+  color: var(--color-text-muted);
+  line-height: 1.7;
+  font-style: italic;
+}
+
+/* Newsletter */
+.newsletter-section {
+  padding: var(--spacing-xl) 0;
+  background: var(--color-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.newsletter-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.newsletter-container {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  color: white;
+}
+
+.newsletter-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  margin-bottom: var(--spacing-xs);
+}
+
+.newsletter-text {
+  opacity: 0.9;
+  margin-bottom: var(--spacing-md);
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .newsletter-form {
+    flex-direction: row;
+    gap: var(--spacing-xs);
+  }
+}
+
+.newsletter-input {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius-full);
+  background: rgba(255,255,255,0.1);
+  color: white;
+  font-size: 1rem;
+  transition: var(--transition-base);
+  outline: none;
+}
+
+.newsletter-input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.newsletter-input:focus {
+  background: rgba(255,255,255,0.2);
+  border-color: white;
+}
+
+.btn-secondary {
+  background: var(--color-secondary);
+  color: var(--color-text);
+  box-shadow: 0 4px 14px rgba(249, 168, 37, 0.35);
+}
+
+.btn-secondary:hover {
+  background: var(--color-secondary-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(249, 168, 37, 0.45);
+}
+
+/* Footer */
+.site-footer {
+  background: var(--color-text);
+  color: rgba(255,255,255,0.8);
+  padding: var(--spacing-xl) 0 var(--spacing-md);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+@media (min-width: 640px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}
+
+.footer-brand .logo-text {
+  color: white;
+  font-size: 1.75rem;
+  margin-bottom: var(--spacing-sm);
+  display: inline-block;
+}
+
+.footer-brand p {
+  line-height: 1.7;
+  margin-bottom: var(--spacing-sm);
+  opacity: 0.8;
+}
+
+.footer-title {
+  color: white;
+  font-size: 1.1rem;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  display: inline-block;
+}
+
+.footer-links a:hover {
+  color: var(--color-accent);
+  transform: translateX(4px);
+}
+
+.social-links {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-sm);
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+  transition: var(--transition-base);
+}
+
+.social-link:hover {
+  background: var(--color-primary);
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  align-items: center;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.payment-methods {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Animations */
+.animate-fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.8s var(--transition-base) forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.2s;
+}
+
+.delay-2 {
+  animation-delay: 0.4s;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-animate="fade-up"] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+[data-animate="fade-up"].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Focus States */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Selection */
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-dark);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  [data-animate="fade-up"] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  
+  .hero-bg-image {
+    animation: none;
+  }
+  
+  .leaf-decoration {
+    animation: none;
+  }
+}
+    </style>
+</head>
+<body>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<header class="site-header fixed-top" role="banner">
+  <div class="container header-container">
+    <div class="logo-wrapper">
+      <a href="#" class="logo-link" aria-label="绿源有机首页">
+        <svg class="logo-icon" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" stroke="#2E7D32" stroke-width="2"/>
+          <path d="M20 10C20 10 14 15 14 22C14 26 17 30 20 30C23 30 26 26 26 22C26 15 20 10 20 10Z" fill="#66BB6A"/>
+        </svg>
+        <span class="logo-text font-heading">绿源有机</span>
+      </a>
+    </div>
+    
+    <nav class="main-nav" role="navigation" aria-label="主导航">
+      <ul class="nav-list">
+        <li class="nav-item"><a href="#home" class="nav-link active">首页</a></li>
+        <li class="nav-item"><a href="#products" class="nav-link">有机产品</a></li>
+        <li class="nav-item"><a href="#story" class="nav-link">品牌故事</a></li>
+        <li class="nav-item"><a href="#blog" class="nav-link">健康博客</a></li>
+        <li class="nav-item"><a href="#contact" class="nav-link">联系我们</a></li>
+      </ul>
+    </nav>
+    
+    <div class="header-actions">
+      <button class="cart-trigger" aria-label="购物车" aria-haspopup="dialog">
+        <svg class="icon-cart" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 6h15l-1.5 9h-12z"/>
+          <circle cx="9" cy="20" r="1.5"/>
+          <circle cx="18" cy="20" r="1.5"/>
+          <path d="M6 6L5 3H2"/>
+        </svg>
+        <span class="cart-count">0</span>
+      </button>
+      <button class="mobile-menu-toggle" aria-label="打开菜单" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main role="main">
+  <section id="home" class="hero-section" aria-labelledby="hero-heading">
+    <div class="hero-bg-wrapper">
+      <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1920&q=80" 
+           alt="阳光下的有机农场，翠绿的蔬菜田" 
+           class="hero-bg-image" 
+           loading="eager">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content-wrapper">
+      <div class="container hero-container">
+        <h1 id="hero-heading" class="hero-title font-heading animate-fade-up">
+          回归自然，<br>品味纯净生活
+        </h1>
+        <p class="hero-subtitle animate-fade-up delay-1">
+          从本地有机农场直采，让每一口都充满大自然的馈赠。<br>
+          零农药残留，零化学添加，只有纯粹的新鲜与健康。
+        </p>
+        <div class="hero-cta animate-fade-up delay-2">
+          <a href="#products" class="btn btn-primary btn-large">
+            立即选购
+            <svg class="btn-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 10h12M12 6l4 4-4 4"/>
+            </svg>
+          </a>
+          <a href="#story" class="btn btn-outline btn-large">探索品牌故事</a>
+        </div>
+      </div>
+    </div>
+    <div class="leaf-decoration leaf-1" aria-hidden="true"></div>
+    <div class="leaf-decoration leaf-2" aria-hidden="true"></div>
+  </section>
+
+  <section class="features-section" aria-labelledby="features-heading">
+    <div class="container">
+      <h2 id="features-heading" class="sr-only">我们的特色服务</h2>
+      <div class="features-grid">
+        <article class="feature-card" data-animate="fade-up">
+          <div class="feature-icon-wrapper bg-accent-light">
+            <svg class="feature-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#2E7D32" stroke-width="2">
+              <path d="M16 2C8 2 4 8 4 14s4 12 12 16c8-4 12-10 12-16s-4-12-12-12z"/>
+              <path d="M16 8v8l4 4"/>
+            </svg>
+          </div>
+          <h3 class="feature-title font-heading">100%有机认证</h3>
+          <p class="feature-desc">USDA及欧盟双重有机认证，每批次严格检测，确保零农药残留，吃得安心。</p>
+        </article>
+        
+        <article class="feature-card" data-animate="fade-up" data-delay="100">
+          <div class="feature-icon-wrapper bg-accent-light">
+            <svg class="feature-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#2E7D32" stroke-width="2">
+              <path d="M4 16h24M4 16l6-6M4 16l6 6M28 16l-6-6M28 16l-6 6"/>
+              <circle cx="16" cy="16" r="4"/>
+            </svg>
+          </div>
+          <h3 class="feature-title font-heading">本地农场直采</h3>
+          <p class="feature-desc">48小时内从田间直达餐桌，缩短供应链，锁住最新鲜的营养与口感。</p>
+        </article>
+        
+        <article class="feature-card" data-animate="fade-up" data-delay="200">
+          <div class="feature-icon-wrapper bg-accent-light">
+            <svg class="feature-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#2E7D32" stroke-width="2">
+              <circle cx="16" cy="16" r="12"/>
+              <path d="M16 8v8l6 4"/>
+            </svg>
+          </div>
+          <h3 class="feature-title font-heading">24小时新鲜配送</h3>
+          <p class="feature-desc">全程冷链物流守护，精准温控，确保蔬菜像刚采摘时一样鲜嫩脆爽。</p>
+        </article>
+        
+        <article class="feature-card" data-animate="fade-up" data-delay="300">
+          <div class="feature-icon-wrapper bg-accent-light">
+            <svg class="feature-icon" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#2E7D32" stroke-width="2">
+              <path d="M6 16s4-8 10-8 10 8 10 8-4 8-10 8-10-8-10-8z"/>
+              <circle cx="16" cy="16" r="3"/>
+              <path d="M2 28l4-4M30 28l-4-4"/>
+            </svg>
+          </div>
+          <h3 class="feature-title font-heading">环保可降解包装</h3>
+          <p class="feature-desc">采用玉米淀粉基包装材料，100%可堆肥降解，守护地球同时守护健康。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="products-section" aria-labelledby="products-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">当季热销</span>
+        <h2 id="products-heading" class="section-title font-heading">新鲜有机，自然之选</h2>
+        <p class="section-subtitle">精选当季最优质的有机蔬果谷物，每一份都是大自然的精心之作</p>
+      </div>
+      
+      <div class="products-grid">
+        <article class="product-card" data-product-id="1">
+          <div class="product-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=400&q=80" 
+                 alt="新鲜有机胡萝卜，带泥土的根部" 
+                 class="product-image"
+                 loading="lazy">
+            <span class="product-badge badge-fresh">农场直采</span>
+            <button class="quick-view-btn" aria-label="快速预览有机胡萝卜">快速预览</button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name font-heading">有机手指胡萝卜</h3>
+            <p class="product-origin">来自北京密云生态农场</p>
+            <div class="product-meta">
+              <div class="product-price">
+                <span class="currency">¥</span>
+                <span class="amount">18.9</span>
+                <span class="unit">/500g</span>
+              </div>
+              <button class="btn btn-add-cart" aria-label="将有机手指胡萝卜加入购物车">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 16h12l1-9H5L4 2H1"/>
+                  <circle cx="8" cy="18" r="1.5"/>
+                  <circle cx="18" cy="18" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-product-id="2">
+          <div class="product-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1523049673856-6468baca2969?auto=format&fit=crop&w=400&q=80" 
+                 alt="成熟的牛油果切面展示" 
+                 class="product-image"
+                 loading="lazy">
+            <span class="product-badge badge-import">进口有机</span>
+            <button class="quick-view-btn" aria-label="快速预览牛油果">快速预览</button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name font-heading">墨西哥牛油果组合</h3>
+            <p class="product-origin">墨西哥米却肯州有机庄园</p>
+            <div class="product-meta">
+              <div class="product-price">
+                <span class="currency">¥</span>
+                <span class="amount">35.0</span>
+                <span class="unit">/3个</span>
+              </div>
+              <button class="btn btn-add-cart" aria-label="将牛油果组合加入购物车">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 16h12l1-9H5L4 2H1"/>
+                  <circle cx="8" cy="18" r="1.5"/>
+                  <circle cx="18" cy="18" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-product-id="3">
+          <div class="product-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=400&q=80" 
+                 alt="三色藜麦谷物特写" 
+                 class="product-image"
+                 loading="lazy">
+            <span class="product-badge badge-grain">高原谷物</span>
+            <button class="quick-view-btn" aria-label="快速预览三色藜麦">快速预览</button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name font-heading">青海高原三色藜麦</h3>
+            <p class="product-origin">青藏高原海拔3000米种植</p>
+            <div class="product-meta">
+              <div class="product-price">
+                <span class="currency">¥</span>
+                <span class="amount">28.5</span>
+                <span class="unit">/450g</span>
+              </div>
+              <button class="btn btn-add-cart" aria-label="将三色藜麦加入购物车">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 16h12l1-9H5L4 2H1"/>
+                  <circle cx="8" cy="18" r="1.5"/>
+                  <circle cx="18" cy="18" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-product-id="4">
+          <div class="product-image-wrapper">
+            <img src="https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format&fit=crop&w=400&q=80" 
+                 alt="新鲜嫩叶菠菜" 
+                 class="product-image"
+                 loading="lazy">
+            <span class="product-badge badge-leaf">水培有机</span>
+            <button class="quick-view-btn" aria-label="快速预览嫩叶菠菜">快速预览</button>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name font-heading">水培嫩叶菠菜</h3>
+            <p class="product-origin">上海崇明智慧植物工厂</p>
+            <div class="product-meta">
+              <div class="product-price">
+                <span class="currency">¥</span>
+                <span class="amount">12.8</span>
+                <span class="unit">/300g</span>
+              </div>
+              <button class="btn btn-add-cart" aria-label="将嫩叶菠菜加入购物车">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 16h12l1-9H5L4 2H1"/>
+                  <circle cx="8" cy="18" r="1.5"/>
+                  <circle cx="18" cy="18" r="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+      
+      <div class="section-footer">
+        <a href="#" class="btn btn-secondary">查看全部产品</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="story" class="story-section" aria-labelledby="story-heading">
+    <div class="container">
+      <div class="story-layout">
+        <div class="story-media">
+          <div class="story-image-grid">
+            <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=600&q=80" 
+                 alt="农民在有机农场检查作物生长情况" 
+                 class="story-img-main"
+                 loading="lazy">
+            <div class="story-stats-card">
+              <span class="stats-number font-heading">8</span>
+              <span class="stats-label">年深耕<br>有机农业</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="story-content">
+          <span class="section-tag">品牌故事</span>
+          <h2 id="story-heading" class="section-title font-heading">源于自然，归于健康</h2>
+          <h3 class="story-subtitle">我们的可持续农业承诺</h3>
+          <div class="story-text">
+            <p>2015年，创始人李明在北京郊外的密云山谷租下了第一块荒地。当时这里土壤板结，生态贫瘠。但他坚信，<strong>健康的土壤才能孕育健康的食物，健康的食物滋养健康的人。</strong></p>
+            <p>八年来，我们坚持不用化肥农药，采用传统轮作与现代生物防治技术。让蚯蚓重新成为土地的主人，让瓢虫自然控制害虫。如今，这片曾经的荒地已变成生机盎然的生态农场，土壤有机质含量是周边农田的三倍。</p>
+            <p>每一颗送达您餐桌的蔬菜，都带着泥土的芬芳和农人的温度。这不仅是一份食材，更是我们对地球未来的承诺。</p>
+          </div>
+          <div class="story-signature">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Signature_sample.svg/1200px-Signature_sample.svg.png" 
+                 alt="创始人签名" 
+                 class="signature-image" 
+                 width="120">
+            <p class="signature-name">李明 · 绿源有机创始人</p>
+          </div>
+          <a href="#" class="btn btn-primary">了解更多故事</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials-section" aria-labelledby="testimonials-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">客户心声</span>
+        <h2 id="testimonials-heading" class="section-title font-heading">真实体验，真诚推荐</h2>
+      </div>
+      
+      <div class="testimonials-grid">
+        <article class="testimonial-card">
+          <div class="testimonial-rating" aria-label="5星评价">
+            <svg class="star-icon" viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.5 6.5L18 8l-5 4 1.5 6L10 14l-4.5 4L7 12 2 8l5.5-.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.5 6.5L18 8l-5 4 1.5 6L10 14l-4.5 4L7 12 2 8l5.5-.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.5 6.5L18 8l-5 4 1.5 6L10 14l-4.5 4L7 12 2 8l5.5-.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.5 6.5L18 8l-5 4 1.5 6L10 14l-4.5 4L7 12 2 8l5.5-.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.5 6.5L18 8l-5 4 1.5 6L10 14l-4.5 4L7 12 2 8l5.5-.5z"/></svg>
+          </div>
+          <blockquote class="testimonial-text">
+            "作为专业营养师，我严格把控食材来源。绿源的有机蔬菜口感确实与普通蔬菜不同，鲜甜多汁，做沙拉时甚至不需要太多调味。我的客户反馈极佳，复购率很高。"
+          </blockquote>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80" 
+                 alt="张女士头像" 
+                 class="author-avatar"
+                 loading="lazy">
+            <div class="author-info">
+              <p class="author-name font-heading">张晓雯</p>
+              <p class="author-title">注册营养师</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-rating" aria-label="5星评价">
+            <svg class="star-icon" viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.5 6.5L18 8l-5 4 1.5 6L10 14l-4.5 4L7 12 2 8l5.5-.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.5 6.5L18 8l-5 4 1.5 6L10 14l-4.5 4L7 12 2 8l5.5-.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.5 6.5L18 8l-5 4 1.5 6L10 14l-4.5 4L7 12 2 8l5.5-.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.5 6.5L18 8l-5 4 1.5 6L10 14l-4.5 4L7 12 2 8l5.5-.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.5 6.5L18 8l-5 4 1.5 6L10 14l-4.5 4L7 12 2 8l5.5-.5z"/></svg>
+          </div>
+          <blockquote class="testimonial-text">
+            "我们餐厅的招牌'田园沙拉'全靠这些新鲜有机食材。从下单到收货不到12小时，菠菜叶片上还带着清晨的露珠。这种新鲜度是批发市场完全无法比拟的。"
+          </blockquote>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80" 
+                 alt="王先生头像" 
+                 class="author-avatar"
+                 loading="lazy">
+            <div class="author-info">
+              <p class="author-name font-heading">王建华</p>
+              <p class="author-title">主厨 · 山野料理</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-rating" aria-label="5星评价">
+            <svg class="star-icon" viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.5 6.5L18 8l-5 4 1.5 6L10 14l-4.5 4L7 12 2 8l5.5-.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.5 6.5L18 8l-5 4 1.5 6L10 14l-4.5 4L7 12 2 8l5.5-.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.5 6.5L18 8l-5 4 1.5 6L10 14l-4.5 4L7 12 2 8l5.5-.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.5 6.5L18 8l-5 4 1.5 6L10 14l-4.5 4L7 12 2 8l5.5-.5z"/></svg>
+            <svg class="star-icon" viewBox="0 0 20 20" fill="#F9A825"><path d="M10 1l2.5 6.5L18 8l-5 4 1.5 6L10 14l-4.5 4L7 12 2 8l5.5-.5z"/></svg>
+          </div>
+          <blockquote class="testimonial-text">
+            "给宝宝做辅食特别放心，胡萝卜煮出来是自然的清甜味道。最让我感动的是他们的环保包装，完全没有塑料异味，真正做到了对地球和下一代负责。"
+          </blockquote>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" 
+                 alt="陈女士头像" 
+                 class="author-avatar"
+                 loading="lazy">
+            <div class="author-info">
+              <p class="author-name font-heading">陈思怡</p>
+              <p class="author-title">全职妈妈</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter-section" aria-labelledby="newsletter-heading">
+    <div class="container newsletter-container">
+      <div class="newsletter-content">
+        <div class="newsletter-text">
+          <h2 id="newsletter-heading" class="section-title font-heading">订阅自然生活指南</h2>
+          <p class="newsletter-desc">获取季节性有机食谱、农场种植日记及会员专属优惠，每周五送达您的邮箱。</p>
+        </div>
+        <form class="newsletter-form" action="#" method="POST" aria-label="邮件订阅表单">
+          <div class="form-group">
+            <label for="email-input" class="sr-only">电子邮箱地址</label>
+            <input type="email" 
+                   id="email-input" 
+                   name="email" 
+                   class="form-input" 
+                   placeholder="请输入您的邮箱地址" 
+                   required 
+                   aria-required="true">
+            <button type="submit" class="btn btn-primary btn-submit">立即订阅</button>
+          </div>
+          <p class="form-note">订阅即表示您同意我们的隐私政策，我们承诺不会发送垃圾邮件。</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <svg class="logo-icon" width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M20 10C20 10 14 15 14 22C14 26 17 30 20 30C23 30 26 26 26 22C26 15 20 10 20 10Z" fill="#66BB6A"/>
+          </svg>
+          <span class="footer-logo-text font-heading">绿源有机</span>
+        </div>
+        <p class="footer-tagline">从田间到餐桌，<br>守护每一份纯净。</p>
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="微信公众号">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </a>
+          <a href="#" class="social-link" aria-label="微博">
+            <svg width="24" height
+    <script>
+(function() {
+  'use strict';
+
+  // ==================== 工具函数 ====================
+  const throttle = (fn, wait) => {
+    let lastTime = 0;
+    return function(...args) {
+      const now = new Date().getTime();
+      if (now - lastTime >= wait) {
+        lastTime = now;
+        fn.apply(this, args);
+      }
+    };
+  };
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ==================== 导航栏滚动效果 ====================
+  const header = document.querySelector('.site-header');
+  let lastScroll = 0;
+
+  const handleScroll = () => {
+    const currentScroll = window.pageYOffset;
+    
+    if (currentScroll > 50) {
+      header.classList.add('scrolled');
+      header.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+      header.style.backdropFilter = 'blur(10px)';
+      header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.08)';
+    } else {
+      header.classList.remove('scrolled');
+      header.style.backgroundColor = 'transparent';
+      header.style.backdropFilter = 'none';
+      header.style.boxShadow = 'none';
+    }
+
+    // 隐藏/显示导航（向下滚动隐藏，向上显示）
+    if (currentScroll > lastScroll && currentScroll > 200) {
+      header.style.transform = 'translateY(-100%)';
+    } else {
+      header.style.transform = 'translateY(0)';
+    }
+    lastScroll = currentScroll;
+  };
+
+  window.addEventListener('scroll', throttle(handleScroll, 100), { passive: true });
+
+  // ==================== 移动端菜单 ====================
+  const mobileToggle = document.querySelector('.mobile-menu-toggle');
+  const mainNav = document.querySelector('.main-nav');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  mobileToggle.addEventListener('click', () => {
+    const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+    mobileToggle.setAttribute('aria-expanded', !isExpanded);
+    mobileToggle.classList.toggle('active');
+    mainNav.classList.toggle('mobile-open');
+    
+    // 防止背景滚动
+    document.body.style.overflow = isExpanded ? '' : 'hidden';
+    
+    // 动画线条
+    const lines = mobileToggle.querySelectorAll('.hamburger-line');
+    if (!isExpanded) {
+      lines[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+      lines[1].style.opacity = '0';
+      lines[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+    } else {
+      lines[0].style.transform = '';
+      lines[1].style.opacity = '';
+      lines[2].style.transform = '';
+    }
+  });
+
+  // 点击外部关闭菜单
+  document.addEventListener('click', (e) => {
+    if (mainNav.classList.contains('mobile-open') && 
+        !mainNav.contains(e.target) && 
+        !mobileToggle.contains(e.target)) {
+      mobileToggle.click();
+    }
+  });
+
+  // ==================== 平滑滚动 ====================
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      
+      const target = document.querySelector(targetId);
+      if (target) {
+        const headerOffset = header.offsetHeight + 20;
+        const elementPosition = target.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth'
+        });
+
+        // 更新活动状态
+        navLinks.forEach(link => link.classList.remove('active'));
+        this.classList.add('active');
+
+        // 移动端关闭菜单
+        if (mainNav.classList.contains('mobile-open')) {
+          mobileToggle.click();
+        }
+      }
+    });
+  });
+
+  // ==================== 滚动监听高亮当前导航 ====================
+  const sections = document.querySelectorAll('section[id], div[id]');
+  
+  const highlightNav = () => {
+    const scrollPos = window.scrollY + 200;
+    
+    sections.forEach(section => {
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      const id = section.getAttribute('id');
+      
+      if (scrollPos >= top && scrollPos < top + height) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${id}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  };
+
+  window.addEventListener('scroll', throttle(highlightNav, 100), { passive: true });
+
+  // ==================== Intersection Observer 滚动动画 ====================
+  const animationObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animated');
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        animationObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  });
+
+  // 为需要动画的元素添加初始样式和观察
+  const animatedElements = document.querySelectorAll(
+    '.feature-card, .product-card, .story-content, .testimonial-card, .newsletter-content'
+  );
+
+  animatedElements.forEach((el, index) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = `opacity 0.6s ease-out ${index * 0.1}s, transform 0.6s ease-out ${index * 0.1}s`;
+    animationObserver.observe(el);
+  });
+
+  // ==================== 购物车交互 ====================
+  const cartCountEl = document.querySelector('.cart-count');
+  let cartCount = 0;
+  let cartAnimationTimeout;
+
+  // 模拟添加到购物车按钮（根据实际DOM结构调整选择器）
+  document.addEventListener('click', (e) => {
+    if (e.target.matches('.add-to-cart, .add-to-cart *')) {
+      const btn = e.target.closest('.add-to-cart') || e.target;
+      
+      // 按钮反馈
+      btn.style.transform = 'scale(0.95)';
+      setTimeout(() => btn.style.transform = '', 150);
+      
+      // 飞入动画
+      const card = btn.closest('.product-card');
+      if (card) {
+        const img = card.querySelector('img');
+        const flyer = img.cloneNode();
+        const cartBtn = document.querySelector('.cart-trigger');
+        
+        const imgRect = img.getBoundingClientRect();
+        const cartRect = cartBtn.getBoundingClientRect();
+        
+        flyer.style.cssText = `
+          position: fixed;
+          left: ${imgRect.left}px;
+          top: ${imgRect.top}px;
+          width: ${imgRect.width}px;
+          height: ${imgRect.height}px;
+          border-radius: 50%;
+          object-fit: cover;
+          z-index: 9999;
+          pointer-events: none;
+          transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        `;
+        
+        document.body.appendChild(flyer);
+        
+        requestAnimationFrame(() => {
+          flyer.style.left = `${cartRect.left + cartRect.width/2}px`;
+          flyer.style.top = `${cartRect.top + cartRect.height/2}px`;
+          flyer.style.width = '20px';
+          flyer.style.height = '20px';
+          flyer.style.opacity = '0';
+        });
+        
+        setTimeout(() => flyer.remove(), 800);
+      }
+      
+      // 更新计数
+      cartCount++;
+      cartCountEl.textContent = cartCount;
+      cartCountEl.classList.add('updated');
+      
+      clearTimeout(cartAnimationTimeout);
+      cartAnimationTimeout = setTimeout(() => {
+        cartCountEl.classList.remove('updated');
+      }, 300);
+      
+      // 购物车图标跳动
+      const cartIcon = document.querySelector('.cart-trigger');
+      cartIcon.style.transform = 'scale(1.2)';
+      setTimeout(() => cartIcon.style.transform = '', 200);
+    }
+  });
+
+  // ==================== Newsletter 表单交互 ====================
+  const newsletterForm = document.querySelector('.newsletter-form');
+  if (newsletterForm) {
+    const emailInput = newsletterForm.querySelector('input[type="email"]');
+    const submitBtn = newsletterForm.querySelector('button[type="submit"]');
+    
+    // 输入框焦点效果
+    emailInput.addEventListener('focus', () => {
+      newsletterForm.style.transform = 'translateY(-2px)';
+      newsletterForm.style.boxShadow = '0 10px 30px rgba(46, 125, 50, 0.15)';
+    });
+    
+    emailInput.addEventListener('blur', () => {
+      newsletterForm.style.transform = '';
+      newsletterForm.style.boxShadow = '';
+    });
+    
+    // 提交处理
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = emailInput.value;
+      
+      if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        // 成功状态
+        submitBtn.innerHTML = '✓ 订阅成功';
+        submitBtn.style.backgroundColor = '#2E7D32';
+        submitBtn.disabled = true;
+        emailInput.value = '';
+        
+        // 成功动画
+        submitBtn.animate([
+          { transform: 'scale(1)' },
+          { transform: 'scale(1.05)' },
+          { transform: 'scale(1)' }
+        ], { duration: 300 });
+        
+        setTimeout(() => {
+          submitBtn.innerHTML = '立即订阅';
+          submitBtn.style.backgroundColor = '';
+          submitBtn.disabled = false;
+        }, 3000);
+      } else {
+        // 错误状态
+        submitBtn.textContent = '请输入有效邮箱';
+        submitBtn.style.backgroundColor = '#d32f2f';
+        newsletterForm.animate([
+          { transform: 'translateX(0)' },
+          { transform: 'translateX(-10px)' },
+          { transform: 'translateX(10px)' },
+          { transform: 'translateX(0)' }
+        ], { duration: 400 });
+        
+        setTimeout(() => {
+          submitBtn.textContent = '立即订阅';
+          submitBtn.style.backgroundColor = '';
+        }, 2000);
+      }
+    });
+  }
+
+  // ==================== 自然粒子效果（Canvas） ====================
+  const initParticles = () => {
+    const heroSection = document.querySelector('.hero');
+    if (!heroSection || prefersReducedMotion) return;
+    
+    const canvas = document.createElement('canvas');
+    canvas.style.cssText = `
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.6;
+    `;
+    
+    heroSection.style.position = 'relative';
+    heroSection.insertBefore(canvas, heroSection.firstChild);
+    
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationId;
+    
+    const resize = () => {
+      canvas.width = heroSection.offsetWidth;
+      canvas.height = heroSection.offsetHeight;
+    };
+    
+    window.addEventListener('resize', resize);
+    resize();
+    
+    class OrganicParticle {
+      constructor() {
+        this.reset();
+      }
+      
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height + Math.random() * 100;
+        this.size = Math.random() * 3 + 1;
+        this.speedY = Math.random() * 0.5 + 0.2;
+        this.speedX = Math.random() * 0.4 - 0.2;
+        this.opacity = Math.random() * 0.4 + 0.1;
+        this.color = Math.random() > 0.5 ? '#66BB6A' : '#81C784';
+        this.sway = Math.random() * Math.PI * 2;
+        this.swaySpeed = Math.random() * 0.02 + 0.01;
+      }
+      
+      update() {
+        this.y -= this.speedY;
+        this.sway += this.swaySpeed;
+        this.x += Math.sin(this.sway) * 0.5 + this.speedX;
+        
+        if (this.y < -10) {
+          this.reset();
+        }
+      }
+      
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = this.opacity;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+    
+    // 创建粒子
+    for (let i = 0; i < 25; i++) {
+      particles.push(new OrganicParticle());
+    }
+    
+    let frameCount = 0;
+    const animate = () => {
+      frameCount++;
+      // 每2帧渲染一次，优化性能
+      if (frameCount % 2 === 0) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.update();
+          p.draw();
+        });
+      }
+      animationId = requestAnimationFrame(animate);
+    };
+    
+    // 使用 Intersection Observer 控制动画
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          if (!animationId) animate();
+        } else {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+      });
+    }, { threshold: 0.1 });
+    
+    heroObserver.observe(heroSection);
+  };
+
+  // 延迟加载粒子效果
+  if (!prefersReducedMotion) {
+    setTimeout(initParticles, 100);
+  }
+
+  // ==================== 产品卡片悬停3D倾斜效果 ====================
+  const productCards = document.querySelectorAll('.product-card');
+  
+  productCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      if (window.innerWidth < 768) return; // 移动端禁用
+      
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      
+      const rotateX = (y - centerY) / 20;
+      const rotateY = (centerX - x) / 20;
+      
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
+      card.style.transition = 'transform 0.1s ease-out';
+    });
+    
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
+      card.style.transition = 'transform 0.5s ease-out';
+    });
+  });
+
+  // ==================== 返回顶部按钮 ====================
+  const backToTop = document.createElement('button');
+  backToTop.innerHTML = `
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  `;
+  backToTop.className = 'back-to-top';
+  backToTop.style.cssText = `
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #2E7D32;
+    color: white;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+    z-index: 999;
+  `;
+  
+  document.body.appendChild(backToTop);
+  
+  window.addEventListener('scroll', throttle(() => {
+    if (window.pageYOffset > 500) {
+      backToTop.style.opacity = '1';
+      backToTop.style.transform = 'translateY(0)';
+    } else {
+      backToTop.style.opacity = '0';
+      backToTop.style.transform = 'translateY(20px)';
+    }
+  }, 100));
+  
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ==================== 图片懒加载 ====================
+  const lazyImages = document.querySelectorAll('img[data-src]');
+  
+  const imageObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const img = entry.target;
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+        img.style.opacity = '0';
+        img.onload = () => {
+          img.style.transition = 'opacity 0.5s';
+          img.style.opacity = '1';
+        };
+        imageObserver.unobserve(img);
+      }
+    });
+  });
+  
+  lazyImages.forEach(img => imageObserver.observe(img));
+
+  // ====================  testimonials 轮播（如果有） ====================
+  const testimonialCards = document.querySelectorAll('.testimonial-card');
+  if (testimonialCards.length > 3 && window.innerWidth < 1024) {
+    // 简单的自动轮播逻辑
+    let currentIndex = 0;
+    const container = document.querySelector('.testimonials-grid');
+    
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % testimonialCards.length;
+      const card = testimonialCards[currentIndex];
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }, 5000);
+  }
+
+})();
+    </script>
+</body>
+</html>

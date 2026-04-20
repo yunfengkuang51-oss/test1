@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="由 AI 智能生成的网站">
+    <title>AI Generated Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&family=Roboto:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+:root {
+  --primary: #00D8FF;
+  --secondary: #FF4D4D;
+  --background: #0A0A1A;
+  --surface: #1A1A2E;
+  --text: #E0E0E0;
+  --accent: #00F5FF;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cardHover {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes particleBackground {
+  0% { opacity: 0; }
+  50% { opacity: 0.5; }
+  100% { opacity: 0; }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+h1, h2, h3 {
+  font-family: 'Exo 2', sans-serif;
+}
+
+button {
+  font-family: 'Exo 2', sans-serif;
+  padding: 10px 20px;
+  background-color: var(--primary);
+  color: var(--background);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover, button:focus {
+  background-color: var(--secondary);
+}
+
+button.cta-button {
+  font-size: 18px;
+}
+
+button.select-plan {
+  font-size: 16px;
+}
+
+button:disabled {
+  background-color: var(--surface);
+  color: var(--text);
+  cursor: not-allowed;
+}
+
+i {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.icon-ai { background-image: url('path-to-icon-ai.png'); }
+.icon-collaboration { background-image: url('path-to-icon-collaboration.png'); }
+.icon-security { background-image: url('path-to-icon-security.png'); }
+
+.feature-card i, .pricing-card i {
+  margin-bottom: 16px;
+}
+
+/* Hero Section */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background);
+  position: relative;
+  animation: fadeIn 1s ease forwards;
+}
+
+.hero-content {
+  text-align: center;
+}
+
+.hero-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.hero-content p {
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  color: var(--accent);
+}
+
+/* Features Section */
+.features-section {
+  padding: 40px 0;
+}
+
+.features-section h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  animation: fadeIn 1s ease forwards;
+}
+
+.feature-card {
+  border-radius: 10px;
+  background-color: var(--surface);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.feature-card:hover, .feature-card:focus-within {
+  animation: cardHover 0.5s ease infinite;
+}
+
+.feature-card h3 {
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  color: var(--accent);
+}
+
+/* Pricing Section */
+.pricing-section {
+  padding: 40px 0;
+}
+
+.pricing-section h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  animation: fadeIn 1s ease forwards;
+}
+
+.pricing-card {
+  border-radius: 10px;
+  background-color: var(--surface);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.pricing-card:hover, .pricing-card:focus-within {
+  animation: cardHover 0.5s ease infinite;
+}
+
+.pricing-card h3 {
+  margin-bottom: 10px;
+}
+
+.pricing-card .price {
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.pricing-card ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.pricing-card ul li {
+  padding: 5px 0;
+}
+
+/* Testimonials Section */
+.testimonials-section {
+  padding: 40px 0;
+  background-color: var(--surface);
+}
+
+.testimonials-section h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.testimonial-card {
+  border-radius: 10px;
+  background-color: var(--background);
+  padding: 20px;
+  text-align: center;
+  animation: fadeIn 1s ease forwards;
+}
+
+.testimonial-card img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin: 20px 0;
+}
+
+.testimonial-card .name, .testimonial-card .title {
+  color: var(--accent);
+}
+
+/* Footer Section */
+.footer-section {
+  padding: 20px 0;
+  text-align: center;
+  background-color: var(--surface);
+}
+
+.footer-section nav {
+  margin-top: 20px;
+}
+
+.footer-section nav a {
+  margin: 0 10px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.footer-section nav a:hover, .footer-section nav a:focus {
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 576px) {
+  .features-grid, .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 577px) and (max-width: 768px) {
+  .features-grid, .pricing-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 992px) {
+  .features-grid, .pricing-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (min-width: 993px) {
+  .features-grid, .pricing-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+    </style>
+</head>
+<body>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<div class="container">
+  <section id="hero" class="hero-section">
+    <div class="hero-content">
+      <h1>探索未来科技</h1>
+      <p>领先的SaaS产品，改变您的工作方式。</p>
+      <button class="cta-button">立即体验</button>
+    </div>
+  </section>
+
+  <section id="features" class="features-section">
+    <h2>产品特性</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <i class="icon-ai"></i>
+        <h3>人工智能驱动</h3>
+        <p>利用最新的机器学习技术，提升工作效率。</p>
+      </div>
+      <div class="feature-card">
+        <i class="icon-collaboration"></i>
+        <h3>团队协作</h3>
+        <p>无缝集成的协作工具，让您的团队更加高效。</p>
+      </div>
+      <div class="feature-card">
+        <i class="icon-security"></i>
+        <h3>顶级安全</h3>
+        <p>多层安全保护，保障您的数据安全。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="pricing-section">
+    <h2>定价计划</h2>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>基础版</h3>
+        <p class="price">$9/月</p>
+        <ul>
+          <li>1用户</li>
+          <li>5GB存储</li>
+          <li>基础支持</li>
+        </ul>
+        <button class="select-plan">选择此计划</button>
+      </div>
+      <div class="pricing-card">
+        <h3>专业版</h3>
+        <p class="price">$19/月</p>
+        <ul>
+          <li>10用户</li>
+          <li>50GB存储</li>
+          <li>进阶支持</li>
+        </ul>
+        <button class="select-plan">选择此计划</button>
+      </div>
+      <div class="pricing-card">
+        <h3>企业版</h3>
+        <p class="price">$49/月</p>
+        <ul>
+          <li>无限用户</li>
+          <li>100GB存储</li>
+          <li>定制支持</li>
+        </ul>
+        <button class="select-plan">选择此计划</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="testimonials-section">
+    <h2>用户评价</h2>
+    <div class="testimonial-card">
+      <p>“这是一个改变游戏规则的产品，它极大地提高了我们团队的效率。”</p>
+      <img src="avatar.jpg" alt="用户头像">
+      <p class="name">张三</p>
+      <p class="title">科技风格餐厅CEO</p>
+    </div>
+  </section>
+
+  <footer id="footer" class="footer-section">
+    <p>&copy; 2023 探索未来科技有限公司</p>
+    <nav>
+      <a href="#">服务条款</a>
+      <a href="#">隐私政策</a>
+      <a href="#">联系我们</a>
+    </nav>
+  </footer>
+</div>
+    <script>
+// Intersection Observer for scroll animations
+document.addEventListener("DOMContentLoaded", function() {
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.5
+  };
+
+  const observer = new Intersection Observer((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('fade-in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('section').forEach(section => {
+    observer.observe(section);
+  });
+});
+
+// Smooth Scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    document.querySelector(this.getAttribute('href')).scrollIntoView({
+      behavior: 'smooth'
+    });
+  });
+});
+
+// Mobile Menu
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+
+mobileMenuToggle.addEventListener('click', () => {
+  mobileMenu.classList.toggle('is-active');
+});
+
+// Particle background animation
+const canvas = document.createElement('canvas');
+const ctx = canvas.getContext('2d');
+document.body.appendChild(canvas);
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+let hue = 0;
+const maxParticles = 150;
+
+class Particle {
+  constructor() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.radius = Math.random() * 4 + 1;
+    this.alpha = 1;
+    this.speed = Math.random() * 2;
+    this.hue = hue;
+    hue++;
+    if (hue >= 360) {
+      hue = 0;
+    }
+  }
+
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
+    ctx.fillStyle = `hsla(${this.hue}, 100%, 50%, ${this.alpha})`;
+    ctx.fill();
+  }
+
+  update() {
+    this.draw();
+    this.y -= this.speed;
+    this.alpha -= 0.0005;
+    if (this.alpha <= 0) {
+      this.radius = Math.random() * 4 + 1;
+      this.alpha = 1;
+      this.speed = Math.random() * 2;
+      this.hue = hue;
+      hue++;
+      if (hue >= 360) {
+        hue = 0;
+      }
+      this.x = Math.random() * canvas.width;
+      this.y = canvas.height;
+    }
+  }
+}
+
+function loop() {
+  requestAnimationFrame(loop);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(particle => {
+    particle.update();
+  });
+  if (particles.length < maxParticles) {
+    particles.push(new Particle());
+  }
+}
+
+loop();
+    </script>
+</body>
+</html>
